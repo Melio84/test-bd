@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f17">
+<title>CryptoMelio · Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cdefs%3E%3ClinearGradient%20id='oroGrad'%20gradientUnits='userSpaceOnUse'%20x1='8'%20y1='6'%20x2='92'%20y2='94'%3E%3Cstop%20offset='0'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='.5'%20stop-color='%232dd4bf'/%3E%3Cstop%20offset='1'%20stop-color='%2322c55e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%23000'/%3E%3Cg%20transform='translate(4.7%204.3)%20scale(0.906)'%3E%3Cpolygon%20points='72.39,29.57%2073.55,31.27%2071.53,31.69'/%3E%3Cpolygon%20points='68.35,31.16%2068.41,32.93%2067.19,31.65'/%3E%3Cpolygon%20points='65.36,34.31%2063.65,35.47%2063.23,33.45'/%3E%3Cpolygon%20points='63.76,30.27%2061.99,30.34%2063.27,29.11'/%3E%3Cpolygon%20points='60.61,27.28%2059.45,25.57%2061.47,25.15'/%3E%3Cpolygon%20points='64.65,25.69%2064.59,23.91%2065.81,25.19'/%3E%3Cpolygon%20points='67.64,22.53%2069.35,21.37%2069.77,23.39'/%3E%3Cpolygon%20points='69.24,26.58%2071.01,26.51%2069.73,27.74'/%3E%3Ccircle%20cx='66.50'%20cy='28.42'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='66.50'%20cy='28.42'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='84.47,41.64%2085.63,43.35%2083.61,43.77'/%3E%3Cpolygon%20points='80.42,43.24%2080.49,45.01%2079.26,43.73'/%3E%3Cpolygon%20points='77.43,46.39%2075.73,47.55%2075.31,45.53'/%3E%3Cpolygon%20points='75.84,42.35%2074.07,42.41%2075.35,41.19'/%3E%3Cpolygon%20points='72.69,39.36%2071.53,37.65%2073.55,37.23'/%3E%3Cpolygon%20points='76.73,37.76%2076.66,35.99%2077.89,37.27'/%3E%3Cpolygon%20points='79.72,34.61%2081.43,33.45%2081.85,35.47'/%3E%3Cpolygon%20points='81.31,38.65%2083.09,38.59%2081.81,39.81'/%3E%3Ccircle%20cx='78.58'%20cy='40.50'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='78.58'%20cy='40.50'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='88.89,58.14%2090.05,59.85%2088.03,60.27'/%3E%3Cpolygon%20points='84.85,59.74%2084.91,61.51%2083.69,60.23'/%3E%3Cpolygon%20points='81.86,62.89%2080.15,64.05%2079.73,62.03'/%3E%3Cpolygon%20points='80.26,58.85%2078.49,58.91%2079.77,57.69'/%3E%3Cpolygon%20points='77.11,55.86%2075.95,54.15%2077.97,53.73'/%3E%3Cpolygon%20points='81.15,54.26%2081.09,52.49%2082.31,53.77'/%3E%3Cpolygon%20points='84.14,51.11%2085.85,49.95%2086.27,51.97'/%3E%3Cpolygon%20points='85.74,55.15%2087.51,55.09%2086.23,56.31'/%3E%3Ccircle%20cx='83.00'%20cy='57.00'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='83.00'%20cy='57.00'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='84.47,74.64%2085.63,76.35%2083.61,76.77'/%3E%3Cpolygon%20points='80.42,76.24%2080.49,78.01%2079.26,76.73'/%3E%3Cpolygon%20points='77.43,79.39%2075.73,80.55%2075.31,78.53'/%3E%3Cpolygon%20points='75.84,75.35%2074.07,75.41%2075.35,74.19'/%3E%3Cpolygon%20points='72.69,72.36%2071.53,70.65%2073.55,70.23'/%3E%3Cpolygon%20points='76.73,70.76%2076.66,68.99%2077.89,70.27'/%3E%3Cpolygon%20points='79.72,67.61%2081.43,66.45%2081.85,68.47'/%3E%3Cpolygon%20points='81.31,71.65%2083.09,71.59%2081.81,72.81'/%3E%3Ccircle%20cx='78.58'%20cy='73.50'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='78.58'%20cy='73.50'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='72.39,86.72%2073.55,88.43%2071.53,88.85'/%3E%3Cpolygon%20points='68.35,88.31%2068.41,90.09%2067.19,88.81'/%3E%3Cpolygon%20points='65.36,91.47%2063.65,92.63%2063.23,90.61'/%3E%3Cpolygon%20points='63.76,87.42%2061.99,87.49%2063.27,86.26'/%3E%3Cpolygon%20points='60.61,84.43%2059.45,82.73%2061.47,82.31'/%3E%3Cpolygon%20points='64.65,82.84%2064.59,81.07%2065.81,82.35'/%3E%3Cpolygon%20points='67.64,79.69%2069.35,78.53%2069.77,80.55'/%3E%3Cpolygon%20points='69.24,83.73%2071.01,83.66%2069.73,84.89'/%3E%3Ccircle%20cx='66.50'%20cy='85.58'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='66.50'%20cy='85.58'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='55.89,91.14%2057.05,92.85%2055.03,93.27'/%3E%3Cpolygon%20points='51.85,92.74%2051.91,94.51%2050.69,93.23'/%3E%3Cpolygon%20points='48.86,95.89%2047.15,97.05%2046.73,95.03'/%3E%3Cpolygon%20points='47.26,91.85%2045.49,91.91%2046.77,90.69'/%3E%3Cpolygon%20points='44.11,88.86%2042.95,87.15%2044.97,86.73'/%3E%3Cpolygon%20points='48.15,87.26%2048.09,85.49%2049.31,86.77'/%3E%3Cpolygon%20points='51.14,84.11%2052.85,82.95%2053.27,84.97'/%3E%3Cpolygon%20points='52.74,88.15%2054.51,88.09%2053.23,89.31'/%3E%3Ccircle%20cx='50.00'%20cy='90.00'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='50.00'%20cy='90.00'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='39.39,86.72%2040.55,88.43%2038.53,88.85'/%3E%3Cpolygon%20points='35.35,88.31%2035.41,90.09%2034.19,88.81'/%3E%3Cpolygon%20points='32.36,91.47%2030.65,92.63%2030.23,90.61'/%3E%3Cpolygon%20points='30.76,87.42%2028.99,87.49%2030.27,86.26'/%3E%3Cpolygon%20points='27.61,84.43%2026.45,82.73%2028.47,82.31'/%3E%3Cpolygon%20points='31.65,82.84%2031.59,81.07%2032.81,82.35'/%3E%3Cpolygon%20points='34.64,79.69%2036.35,78.53%2036.77,80.55'/%3E%3Cpolygon%20points='36.24,83.73%2038.01,83.66%2036.73,84.89'/%3E%3Ccircle%20cx='33.50'%20cy='85.58'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='33.50'%20cy='85.58'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='27.31,74.64%2028.47,76.35%2026.45,76.77'/%3E%3Cpolygon%20points='23.27,76.24%2023.34,78.01%2022.11,76.73'/%3E%3Cpolygon%20points='20.28,79.39%2018.57,80.55%2018.15,78.53'/%3E%3Cpolygon%20points='18.69,75.35%2016.91,75.41%2018.19,74.19'/%3E%3Cpolygon%20points='15.53,72.36%2014.37,70.65%2016.39,70.23'/%3E%3Cpolygon%20points='19.58,70.76%2019.51,68.99%2020.74,70.27'/%3E%3Cpolygon%20points='22.57,67.61%2024.27,66.45%2024.69,68.47'/%3E%3Cpolygon%20points='24.16,71.65%2025.93,71.59%2024.65,72.81'/%3E%3Ccircle%20cx='21.42'%20cy='73.50'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='21.42'%20cy='73.50'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='22.89,58.14%2024.05,59.85%2022.03,60.27'/%3E%3Cpolygon%20points='18.85,59.74%2018.91,61.51%2017.69,60.23'/%3E%3Cpolygon%20points='15.86,62.89%2014.15,64.05%2013.73,62.03'/%3E%3Cpolygon%20points='14.26,58.85%2012.49,58.91%2013.77,57.69'/%3E%3Cpolygon%20points='11.11,55.86%209.95,54.15%2011.97,53.73'/%3E%3Cpolygon%20points='15.15,54.26%2015.09,52.49%2016.31,53.77'/%3E%3Cpolygon%20points='18.14,51.11%2019.85,49.95%2020.27,51.97'/%3E%3Cpolygon%20points='19.74,55.15%2021.51,55.09%2020.23,56.31'/%3E%3Ccircle%20cx='17.00'%20cy='57.00'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='17.00'%20cy='57.00'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='27.31,41.64%2028.47,43.35%2026.45,43.77'/%3E%3Cpolygon%20points='23.27,43.24%2023.34,45.01%2022.11,43.73'/%3E%3Cpolygon%20points='20.28,46.39%2018.57,47.55%2018.15,45.53'/%3E%3Cpolygon%20points='18.69,42.35%2016.91,42.41%2018.19,41.19'/%3E%3Cpolygon%20points='15.53,39.36%2014.37,37.65%2016.39,37.23'/%3E%3Cpolygon%20points='19.58,37.76%2019.51,35.99%2020.74,37.27'/%3E%3Cpolygon%20points='22.57,34.61%2024.27,33.45%2024.69,35.47'/%3E%3Cpolygon%20points='24.16,38.65%2025.93,38.59%2024.65,39.81'/%3E%3Ccircle%20cx='21.42'%20cy='40.50'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='21.42'%20cy='40.50'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpolygon%20points='39.39,29.57%2040.55,31.27%2038.53,31.69'/%3E%3Cpolygon%20points='35.35,31.16%2035.41,32.93%2034.19,31.65'/%3E%3Cpolygon%20points='32.36,34.31%2030.65,35.47%2030.23,33.45'/%3E%3Cpolygon%20points='30.76,30.27%2028.99,30.34%2030.27,29.11'/%3E%3Cpolygon%20points='27.61,27.28%2026.45,25.57%2028.47,25.15'/%3E%3Cpolygon%20points='31.65,25.69%2031.59,23.91%2032.81,25.19'/%3E%3Cpolygon%20points='34.64,22.53%2036.35,21.37%2036.77,23.39'/%3E%3Cpolygon%20points='36.24,26.58%2038.01,26.51%2036.73,27.74'/%3E%3Ccircle%20cx='33.50'%20cy='28.42'%20r='6.4'%20fill='none'%20stroke='url(%23oroGrad)'%20stroke-width='3'/%3E%3Ccircle%20cx='33.50'%20cy='28.42'%20r='2.1'%20fill='url(%23oroGrad)'/%3E%3Cpath%20d='M%2025%2019%20L%2030.5%2014.8%20C%2033%2014%2035.5%2013.7%2038%2014.2%20L%2040.5%205%20L%2043.5%2013.4%20L%2047%203%20L%2050%2012.6%20L%2053.5%205.8%20L%2056%2013%20L%2059.5%209%20L%2061.5%2014.5%20C%2067%2020%2069.5%2025%2068.5%2030%20C%2064.5%2028.8%2061%2027.6%2057.5%2027%20L%2040.5%2023.6%20L%2038.6%2026.2%20L%2037%2023.9%20L%2034.8%2026.6%20L%2033.2%2024.1%20L%2031%2026.4%20L%2028.5%2023.8%20C%2027%2023.6%2025.8%2021.5%2025%2019%20Z'%20fill='url(%23oroGrad)'/%3E%3Cpath%20d='M%2028.5%2030%20C%2033%2029.2%2038%2028.3%2043%2027.6%20L%2045.5%2028.4%20C%2041%2031.6%2034.5%2032.6%2030.5%2031.4%20C%2029.3%2031%2028.6%2030.5%2028.5%2030%20Z'%20fill='url(%23oroGrad)'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0f17; --panel:#111826; --panel2:#0e1420; --line:rgba(148,163,184,.12);
+  --txt:#e7ecf5; --muted:#8a94a8; --acc:#4f8cff; --g:#22c55e; --r:#ef4444; --w:#f59e0b;
+  --rad:12px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column}
+h2,h3{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mono{font-family:var(--mono)} .small{font-size:11px} .muted{color:var(--muted)}
+.hidden{display:none!important}
+.up{color:var(--g)} .down{color:var(--r)}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-thumb{background:#233047;border-radius:8px}
+
+/* ── Topbar ─────────────────────────── */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:#000;border:1px solid var(--line);display:grid;place-items:center;padding:3px}
+.logo svg{filter:drop-shadow(0 0 5px rgba(45,212,191,.35))}
+.ver{font-size:11px;font-weight:600;color:#7c8aa0;background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.25);padding:1px 7px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.brand h1{font-size:16px} .brand small{color:var(--muted);font-size:11px;display:flex;align-items:center;gap:6px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.dot{width:9px;height:9px;border-radius:50%;background:#3b4254;display:inline-block;flex:none}
+.dot.on{background:var(--g);box-shadow:0 0 8px var(--g)} .dot.off{background:var(--r)}
+.badge{padding:5px 10px;border-radius:99px;font-size:12px;background:#1a2334;border:1px solid var(--line);white-space:nowrap}
+.badge.ok{color:var(--g);border-color:rgba(34,197,94,.35)} .badge.warn{color:var(--w);border-color:rgba(245,158,11,.35)} .badge.err{color:var(--r);border-color:rgba(239,68,68,.4)}
+
+/* ── Boutons ────────────────────────── */
+.btn{cursor:pointer;border:1px solid var(--line);background:#1a2334;color:var(--txt);padding:7px 12px;border-radius:8px;font-size:13px;transition:filter .15s}
+.btn:hover:not(:disabled){filter:brightness(1.2)} .btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:7px}
+.btn.ok{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.4);color:#6ee7a0}
+.btn.danger{background:rgba(239,68,68,.13);border-color:rgba(239,68,68,.4);color:#fca5a5}
+.icon{padding:7px 10px;font-size:15px;line-height:1}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ── Layout ─────────────────────────── */
+main{flex:1;display:flex;flex-direction:column;gap:14px;padding:14px 18px 20px;max-width:1720px;width:100%;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:14px;display:flex;flex-direction:column;gap:10px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.kpi b{font-size:19px;font-family:var(--mono)} .kpi small{color:var(--muted);font-size:11px;display:block;margin-top:3px}
+
+.grid-main{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:14px}
+.grid-mid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+@media(max-width:1100px){.grid-main{grid-template-columns:1fr}}
+
+/* ── Panneau chandelles ─────────────── */
+.symtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin;max-width:55%}
+.cbtn{flex:none;cursor:pointer;border:1px solid var(--line);background:#141d30;color:var(--muted);padding:4px 10px;border-radius:7px;font-size:12px;font-weight:600;transition:.15s}
+.cbtn:hover{color:var(--txt)} .cbtn.active{background:var(--acc);border-color:var(--acc);color:#fff}
+.candle-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.chart-box{height:392px;border-radius:10px;background:var(--panel2);overflow:hidden}
+.chart-sm{position:relative;height:205px}
+.empty{display:grid;place-items:center;height:100%;color:var(--muted);font-size:13px;padding:20px;text-align:center}
+#lastPx{font-family:var(--mono);font-size:21px;font-weight:700;margin-left:auto}
+.px-up{color:var(--g)} .px-down{color:var(--r)}
+#pxDelta{padding:3px 8px;border-radius:99px;font-size:12px;background:#1a2334;border:1px solid var(--line);font-family:var(--mono)}
+
+/* ── Paires (marchés) ───────────────── */
+.pairs-scroll{overflow-y:auto;max-height:560px;padding-right:4px;scrollbar-width:thin}
+.pairs-grid{display:grid;gap:10px}
+.pair-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.pair-head{display:flex;align-items:center;gap:8px;font-size:13px}
+.chg{margin-left:auto;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:99px;background:#1a2334}
+.price{font-family:var(--mono);font-size:19px;font-weight:600;border-radius:6px;padding:2px 5px;margin:-2px -5px}
+.flash-up{animation:fu .7s ease} .flash-dn{animation:fd .7s ease}
+@keyframes fu{0%{background:rgba(34,197,94,.28)}100%{background:transparent}}
+@keyframes fd{0%{background:rgba(239,68,68,.28)}100%{background:transparent}}
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11px}
+.ind-grid span{display:block;color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.04em}
+.ind-grid b{font-family:var(--mono);font-size:12px}
+.rsi-bar{height:5px;background:#1a2334;border-radius:99px;overflow:hidden}
+.rsi-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#f59e0b 65%,#ef4444)}
+.pos-box{border-left:3px solid var(--line);background:#0d1220;border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:4px;font-size:11px}
+.pos-box.BUY{border-left-color:var(--g)} .pos-box.SELL{border-left-color:var(--r)}
+.pos-box .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.uPnL{font-family:var(--mono);font-weight:600}
+.lastSig{color:var(--muted);font-size:10.5px}
+
+/* ── Pool de bots ───────────────────── */
+.bots-list{display:flex;flex-direction:column;gap:10px;max-height:342px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+.bot-card{background:#0e1420;border:1px solid var(--line);border-radius:9px;padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+.bc-top{display:flex;align-items:center;gap:8px;font-size:13px}
+.bc-top small{color:var(--muted)} .bc-acts{margin-left:auto;display:flex;gap:5px}
+.bdot{width:9px;height:9px;border-radius:50%;background:#3b4254;flex:none} .bdot.on{background:var(--g);box-shadow:0 0 6px var(--g)}
+.bc-bottom{display:flex;align-items:center;gap:12px;font-size:12px}
+.bmut{margin-top:2px;padding:6px 8px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.bmut b{color:var(--txt)} .bmut .warn{color:var(--w)} .bmut .disc{opacity:.75;font-style:italic}
+.bmut-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:10.5px}
+.bmut-tbl th,.bmut-tbl td{padding:2px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.bmut-tbl th:first-child,.bmut-tbl td:first-child{text-align:left;color:var(--muted);font-family:inherit}
+.bv label{display:block;color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.04em}
+.bv b{font-family:var(--mono);font-size:13px}
+.ibtn{width:28px;height:28px;border-radius:7px;background:#1a2334;border:1px solid var(--line);color:var(--txt);cursor:pointer;font-size:13px;display:grid;place-items:center;line-height:1;transition:filter .15s}
+.ibtn:hover{filter:brightness(1.25)} .ibtn.danger:hover{background:rgba(239,68,68,.15);color:#fca5a5}
+.ibtn.af{opacity:.4;color:var(--muted)} .ibtn.af.on{opacity:1;color:var(--g)}   /* auto-fork INDIVIDUEL du bot : état actif/inactif */
+.multin{width:60px;background:#0d1220;border:1px solid var(--line);border-radius:6px;color:var(--txt);font-family:var(--mono);padding:4px 6px;font-size:12px}
+.multin:focus{outline:none;border-color:var(--acc)}
+.totals{border-top:1px solid var(--line);padding-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.totals label{display:block;color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.totals b{font-family:var(--mono);font-size:13px}
+
+/* ── Console de logs ────────────────── */
+.logs-head{display:flex;align-items:center;gap:12px} #statsBar{color:var(--muted);font-size:11.5px;font-family:var(--mono)}
+.chk{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer}
+.chk input{accent-color:var(--acc)}
+.logbox{height:180px;overflow-y:auto;font-family:var(--mono);font-size:11.5px;display:flex;flex-direction:column;scrollbar-width:thin}
+.lne{display:flex;gap:8px;padding:2px 0;border-bottom:1px solid rgba(148,163,184,.05)}
+.lt{color:var(--muted);flex:none}.lmsg{word-break:break-word}
+.lv{flex:none;width:44px;text-align:center;font-size:9.5px;padding:1px 0;border-radius:4px;background:#1a2334;color:var(--acc)}
+.lv.warn{background:rgba(245,158,11,.15);color:var(--w)}.lv.err{background:rgba(239,68,68,.15);color:var(--r)}
+
+/* ── Tiroir réglages / modale wallet ── */
+#dwr,#modal{position:fixed;inset:0;background:rgba(5,8,14,.62);backdrop-filter:blur(2px);display:none;z-index:50}
+.dsheet{position:absolute;top:0;right:0;height:100%;width:min(390px,94vw);background:var(--panel);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px;animation:slideIn .22s ease}
+@keyframes slideIn{from{transform:translateX(60px);opacity:.35}to{transform:none;opacity:1}}
+.dhead,.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.fld label{display:block;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.fld input,.fld select{width:100%;background:#0e1420;border:1px solid var(--line);border-radius:8px;padding:8px 9px;font-size:13px;color:var(--txt)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--acc)}
+.hint{font-size:11px;color:var(--muted)}
+.dfoot{margin-top:auto;display:flex;gap:8px}
+
+#modal{place-items:center} .mcard{width:min(430px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;animation:slideIn .18s ease}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;background:#0e1420;border-radius:9px;padding:10px}
+.mstats label{display:block;color:var(--muted);font-size:9.5px;text-transform:uppercase;margin-bottom:2px}
+.mstats b{font-family:var(--mono);font-size:13px}
+.krow{display:flex;gap:8px;align-items:center;background:#0e1420;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-family:var(--mono);font-size:11.5px}
+.krow span:first-child{word-break:break-all;flex:1}
+
+/* ── Toasts ─────────────────────────── */
+#toastContainer{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:70}
+.toast{background:#141d30;border:1px solid var(--line);border-left:3px solid var(--acc);padding:9px 12px;border-radius:9px;font-size:13px;max-width:340px;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:tin .2s ease}
+.toast-ok{border-left-color:var(--g)} .toast-err{border-left-color:var(--r)}
+@keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+        <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="100%" height="100%">
+        <defs>
+          <linearGradient id="oroGrad" gradientUnits="userSpaceOnUse" x1="8" y1="6" x2="92" y2="94"><stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#22c55e"/></linearGradient>
+        </defs>
+        <!-- anneau de 11 orbes épineuses (anneau + point central + 8 pics) -->
+          <polygon points="72.39,29.57 73.55,31.27 71.53,31.69"/>
+          <polygon points="68.35,31.16 68.41,32.93 67.19,31.65"/>
+          <polygon points="65.36,34.31 63.65,35.47 63.23,33.45"/>
+          <polygon points="63.76,30.27 61.99,30.34 63.27,29.11"/>
+          <polygon points="60.61,27.28 59.45,25.57 61.47,25.15"/>
+          <polygon points="64.65,25.69 64.59,23.91 65.81,25.19"/>
+          <polygon points="67.64,22.53 69.35,21.37 69.77,23.39"/>
+          <polygon points="69.24,26.58 71.01,26.51 69.73,27.74"/>
+          <circle cx="66.50" cy="28.42" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="66.50" cy="28.42" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="84.47,41.64 85.63,43.35 83.61,43.77"/>
+          <polygon points="80.42,43.24 80.49,45.01 79.26,43.73"/>
+          <polygon points="77.43,46.39 75.73,47.55 75.31,45.53"/>
+          <polygon points="75.84,42.35 74.07,42.41 75.35,41.19"/>
+          <polygon points="72.69,39.36 71.53,37.65 73.55,37.23"/>
+          <polygon points="76.73,37.76 76.66,35.99 77.89,37.27"/>
+          <polygon points="79.72,34.61 81.43,33.45 81.85,35.47"/>
+          <polygon points="81.31,38.65 83.09,38.59 81.81,39.81"/>
+          <circle cx="78.58" cy="40.50" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="78.58" cy="40.50" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="88.89,58.14 90.05,59.85 88.03,60.27"/>
+          <polygon points="84.85,59.74 84.91,61.51 83.69,60.23"/>
+          <polygon points="81.86,62.89 80.15,64.05 79.73,62.03"/>
+          <polygon points="80.26,58.85 78.49,58.91 79.77,57.69"/>
+          <polygon points="77.11,55.86 75.95,54.15 77.97,53.73"/>
+          <polygon points="81.15,54.26 81.09,52.49 82.31,53.77"/>
+          <polygon points="84.14,51.11 85.85,49.95 86.27,51.97"/>
+          <polygon points="85.74,55.15 87.51,55.09 86.23,56.31"/>
+          <circle cx="83.00" cy="57.00" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="83.00" cy="57.00" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="84.47,74.64 85.63,76.35 83.61,76.77"/>
+          <polygon points="80.42,76.24 80.49,78.01 79.26,76.73"/>
+          <polygon points="77.43,79.39 75.73,80.55 75.31,78.53"/>
+          <polygon points="75.84,75.35 74.07,75.41 75.35,74.19"/>
+          <polygon points="72.69,72.36 71.53,70.65 73.55,70.23"/>
+          <polygon points="76.73,70.76 76.66,68.99 77.89,70.27"/>
+          <polygon points="79.72,67.61 81.43,66.45 81.85,68.47"/>
+          <polygon points="81.31,71.65 83.09,71.59 81.81,72.81"/>
+          <circle cx="78.58" cy="73.50" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="78.58" cy="73.50" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="72.39,86.72 73.55,88.43 71.53,88.85"/>
+          <polygon points="68.35,88.31 68.41,90.09 67.19,88.81"/>
+          <polygon points="65.36,91.47 63.65,92.63 63.23,90.61"/>
+          <polygon points="63.76,87.42 61.99,87.49 63.27,86.26"/>
+          <polygon points="60.61,84.43 59.45,82.73 61.47,82.31"/>
+          <polygon points="64.65,82.84 64.59,81.07 65.81,82.35"/>
+          <polygon points="67.64,79.69 69.35,78.53 69.77,80.55"/>
+          <polygon points="69.24,83.73 71.01,83.66 69.73,84.89"/>
+          <circle cx="66.50" cy="85.58" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="66.50" cy="85.58" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="55.89,91.14 57.05,92.85 55.03,93.27"/>
+          <polygon points="51.85,92.74 51.91,94.51 50.69,93.23"/>
+          <polygon points="48.86,95.89 47.15,97.05 46.73,95.03"/>
+          <polygon points="47.26,91.85 45.49,91.91 46.77,90.69"/>
+          <polygon points="44.11,88.86 42.95,87.15 44.97,86.73"/>
+          <polygon points="48.15,87.26 48.09,85.49 49.31,86.77"/>
+          <polygon points="51.14,84.11 52.85,82.95 53.27,84.97"/>
+          <polygon points="52.74,88.15 54.51,88.09 53.23,89.31"/>
+          <circle cx="50.00" cy="90.00" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="50.00" cy="90.00" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="39.39,86.72 40.55,88.43 38.53,88.85"/>
+          <polygon points="35.35,88.31 35.41,90.09 34.19,88.81"/>
+          <polygon points="32.36,91.47 30.65,92.63 30.23,90.61"/>
+          <polygon points="30.76,87.42 28.99,87.49 30.27,86.26"/>
+          <polygon points="27.61,84.43 26.45,82.73 28.47,82.31"/>
+          <polygon points="31.65,82.84 31.59,81.07 32.81,82.35"/>
+          <polygon points="34.64,79.69 36.35,78.53 36.77,80.55"/>
+          <polygon points="36.24,83.73 38.01,83.66 36.73,84.89"/>
+          <circle cx="33.50" cy="85.58" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="33.50" cy="85.58" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="27.31,74.64 28.47,76.35 26.45,76.77"/>
+          <polygon points="23.27,76.24 23.34,78.01 22.11,76.73"/>
+          <polygon points="20.28,79.39 18.57,80.55 18.15,78.53"/>
+          <polygon points="18.69,75.35 16.91,75.41 18.19,74.19"/>
+          <polygon points="15.53,72.36 14.37,70.65 16.39,70.23"/>
+          <polygon points="19.58,70.76 19.51,68.99 20.74,70.27"/>
+          <polygon points="22.57,67.61 24.27,66.45 24.69,68.47"/>
+          <polygon points="24.16,71.65 25.93,71.59 24.65,72.81"/>
+          <circle cx="21.42" cy="73.50" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="21.42" cy="73.50" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="22.89,58.14 24.05,59.85 22.03,60.27"/>
+          <polygon points="18.85,59.74 18.91,61.51 17.69,60.23"/>
+          <polygon points="15.86,62.89 14.15,64.05 13.73,62.03"/>
+          <polygon points="14.26,58.85 12.49,58.91 13.77,57.69"/>
+          <polygon points="11.11,55.86 9.95,54.15 11.97,53.73"/>
+          <polygon points="15.15,54.26 15.09,52.49 16.31,53.77"/>
+          <polygon points="18.14,51.11 19.85,49.95 20.27,51.97"/>
+          <polygon points="19.74,55.15 21.51,55.09 20.23,56.31"/>
+          <circle cx="17.00" cy="57.00" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="17.00" cy="57.00" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="27.31,41.64 28.47,43.35 26.45,43.77"/>
+          <polygon points="23.27,43.24 23.34,45.01 22.11,43.73"/>
+          <polygon points="20.28,46.39 18.57,47.55 18.15,45.53"/>
+          <polygon points="18.69,42.35 16.91,42.41 18.19,41.19"/>
+          <polygon points="15.53,39.36 14.37,37.65 16.39,37.23"/>
+          <polygon points="19.58,37.76 19.51,35.99 20.74,37.27"/>
+          <polygon points="22.57,34.61 24.27,33.45 24.69,35.47"/>
+          <polygon points="24.16,38.65 25.93,38.59 24.65,39.81"/>
+          <circle cx="21.42" cy="40.50" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="21.42" cy="40.50" r="2.1" fill="url(#oroGrad)"/>
+          <polygon points="39.39,29.57 40.55,31.27 38.53,31.69"/>
+          <polygon points="35.35,31.16 35.41,32.93 34.19,31.65"/>
+          <polygon points="32.36,34.31 30.65,35.47 30.23,33.45"/>
+          <polygon points="30.76,30.27 28.99,30.34 30.27,29.11"/>
+          <polygon points="27.61,27.28 26.45,25.57 28.47,25.15"/>
+          <polygon points="31.65,25.69 31.59,23.91 32.81,25.19"/>
+          <polygon points="34.64,22.53 36.35,21.37 36.77,23.39"/>
+          <polygon points="36.24,26.58 38.01,26.51 36.73,27.74"/>
+          <circle cx="33.50" cy="28.42" r="6.4" fill="none" stroke="url(#oroGrad)" stroke-width="3"/>
+          <circle cx="33.50" cy="28.42" r="2.1" fill="url(#oroGrad)"/>
+        <!-- tête du dragon : gueule ouverte, dents, crête en pointes, cou fondu dans l'anneau -->
+        <path d="M 25 19 L 30.5 14.8 C 33 14 35.5 13.7 38 14.2 L 40.5 5 L 43.5 13.4 L 47 3 L 50 12.6 L 53.5 5.8 L 56 13 L 59.5 9 L 61.5 14.5 C 67 20 69.5 25 68.5 30 C 64.5 28.8 61 27.6 57.5 27 L 40.5 23.6 L 38.6 26.2 L 37 23.9 L 34.8 26.6 L 33.2 24.1 L 31 26.4 L 28.5 23.8 C 27 23.6 25.8 21.5 25 19 Z" fill="url(#oroGrad)"/>
+        <path d="M 28.5 30 C 33 29.2 38 28.3 43 27.6 L 45.5 28.4 C 41 31.6 34.5 32.6 30.5 31.4 C 29.3 31 28.6 30.5 28.5 30 Z" fill="url(#oroGrad)"/>
+      </svg>
+    </span>
+    <div><h1>CryptoMelio <span class="ver">v1.0.2</span></h1><small>Dashboard · cours réels temps réel <span id="netBadge" class="dot"></span></small></div>
+  </div>
+  <div class="top-actions">
+    <span id="runChip" class="badge ok">● LIVE</span>
+    <span id="aiBadge" class="badge warn">🧠 IA : …</span>
+    <span id="upBadge" class="small muted">⏱ —</span>
+    <span id="eurBadge" class="small muted" title="Taux USDEUR réel (source serveur)">1 $ = – €</span>
+    <button type="button" id="btnPauseBtn" class="btn" title="Mettre les bots en pause">⏸ Pause</button>
+    <button type="button" id="btnKillBtn" class="btn danger sm" title="Fermer toutes les positions et arrêter tout">🛑 Arrêt total</button>
+    <button type="button" id="btnResumeBtn" class="btn ok sm" title="Relancer tous les bots">▶ Reprendre</button>
+    <button type="button" id="btnCfgBtn" class="btn icon" title="Réglages des règles & bots" aria-label="Réglages">⚙</button>
+  </div>
+</header>
+
+<main>
+  <!-- KPIs -->
+  <section class="kpis" aria-label="Indicateurs clés">
+    <div class="kpi"><label>Solde total</label><b id="kB">–</b><small>bots · cash</small><div class="small" id="kBEur">≈ € –</div></div>
+    <div class="kpi"><label>Équité totale</label><b id="kE">–</b><small>temps réel</small><div class="small" id="kEur">–</div></div>
+    <!-- FIX : carte PnL dupliquée (deux <b id="kPnl">) — la 2e n'était jamais mise à jour ; fusionnée en une seule -->
+    <div class="kpi"><label>PnL cumulé</label><b id="kPnl">–</b><small>toutes positions</small><div class="small" id="kPnlEur">≈ € –</div></div>
+    <div class="kpi"><label>Taux de réussite</label><b id="kW">–</b><small>wins / trades</small></div>
+    <div class="kpi"><label>Drawdown max</label><b id="kDd">–</b><small>depuis le pic</small></div>
+    <div class="kpi"><label>Positions ouvertes</label><b id="kPos">–</b><small>tous marchés</small></div>
+  </section>
+
+  <!-- Graphique + Marchés -->
+  <section class="grid-main">
+    <div class="panel">
+      <div class="panel-head">
+        <h2><span id="curSym">—</span>&nbsp;· Chandelles M1 réelles (zoom molette)</h2>
+        <div class="symtabs" id="symTabs" role="tablist" aria-label="Sélection du symbole"></div>
+        <b id="lastPx">–</b>
+        <span id="lastPxEur" class="small muted"></span>
+        <span id="pxDelta">Δ – % · 24 h</span>
+
+      </div>
+       <div class="panel-head candle-tools">
+        <span id="candleInfo" class="small muted">en attente de données réelles…</span>
+        <button type="button" id="btnFitZoom"  class="btn sm icon" title="Ajuster le zoom (fit)">⊡ Ajuster</button>
+        <button type="button" id="btnLiveJump" class="btn sm ok hidden" title="Revenir au dernier prix">▶ LIVE</button>
+       </div>
+      <div id="candleChart" class="chart-box"><div class="empty">Chargement du graphique…</div></div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head"><h2>Marchés — cours réels (1 s)</h2><span id="marketsCount" class="small muted"></span></div>
+      <div class="pairs-scroll"><div id="pairs" class="pairs-grid"></div></div>
+    </aside>
+  </section>
+
+  <!-- Courbes + Bots -->
+  <section class="grid-mid">
+    <div class="panel"><h2>Équité totale (USD)</h2><div class="chart-sm"><canvas id="eqtyCanvas"></canvas></div></div>
+    <div class="panel"><h2>Performance — fenêtre glissante (%)</h2><div class="chart-sm"><canvas id="perfCanvas"></canvas></div></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Pool de bots</h2>
+        <span id="autoForkBadge" class="badge warn" title="Arrêt d'urgence : bloque tous les nouveaux auto-forks SANS modifier le réglage individuel de chaque bot">🔀 global : inconnu</span>
+        <button type="button" id="btnAutoForkToggle" class="btn sm" title="Arrêt d'urgence des auto-forks (admin requis) — bloque tous les nouveaux forks automatiques sans modifier le réglage individuel de chaque bot">⏱ basculer l'auto-fork global</button>
+      </div>
+      <div id="botList" class="bots-list"></div>
+      <footer class="totals">
+        <div><label>Bots actifs</label><b id="totCount">–</b></div>
+        <div><label>Σ Solde wallets</label><b id="totBal">–</b></div>
+        <div><label>Σ Équité</label><b id="totEq">–</b></div>
+      </footer>
+        <div class="small muted" id="totEur" style="text-align:center"></div>
+
+    </div>
+  </section>
+
+  <!-- Console -->
+  <section class="panel logs-panel">
+    <div class="logs-head"><h2>Console</h2><span id="statsBar" class="small"></span><label class="chk"><input type="checkbox" id="asC" checked> auto-scroll</label></div>
+    <div id="logBox" class="logbox" aria-live="polite"></div>
+  </section>
+</main>
+
+<!-- Tiroir réglages -->
+<div id="dwr">
+  <div class="dsheet">
+    <div class="dhead"><h3>Réglages des règles de trading</h3><button type="button" class="ibtn" id="btnCancelCfg" title="Fermer" aria-label="Fermer">✕</button></div>
+    <div class="fgrid">
+      <div class="fld full"><label for="kCfg">Clé admin (x-api-key)</label><input type="password" id="kCfg" placeholder="(affichée en console au démarrage si absente de .env · non conservée, re-demandée après rechargement)" autocomplete="off"></div>
+      <div class="fld"><label for="cfgRisk">Risque / trade (%)</label><input type="number" id="cfgRisk" min="0.1" max="20" step="0.05"></div>
+      <div class="fld"><label for="cfgSL">Stop-loss (%)</label><input type="number" id="cfgSL" min="0.1" max="50" step="0.1"></div>
+      <div class="fld"><label for="cfgTP">Take-profit (%)</label><input type="number" id="cfgTP" min="0.1" max="50" step="0.1"></div>
+      <div class="fld"><label for="cfgLev">Levier max (×)</label><input type="number" id="cfgLev" min="1" max="25" step="1"></div>
+      <div class="fld"><label for="cfgMP">Positions max</label><input type="number" id="cfgMP" min="1" max="20" step="1"></div>
+      <div class="fld"><label for="cfgCd">Cooldown (min)</label><input type="number" id="cfgCd" min="1" max="1440" step="1"></div>
+      <div class="fld full"><label for="cfgAI">Mode IA</label>
+        <select id="cfgAI">
+          <option value="off">Désactivé</option><option value="conservative">Conservateur</option>
+          <option value="hybrid" selected>Hybride</option><option value="aggressive">Agressif</option>
+        </select></div>
+    </div>
+    <p class="hint">En mode dev (ADMIN_API_KEY vide côté serveur), aucune clé n'est requise. Les clés API des bots proviennent du .env serveur ; sans clés, l'exécution reste papier sur les cours réels.</p>
+    <div class="dfoot"><button type="button" id="btnApplyCfg" class="btn ok">Appliquer les règles</button><button type="button" id="btnCancelCfg2" class="btn">Annuler</button></div>
+  </div>
+</div>
+
+<!-- Modale wallet -->
+<div id="modal">
+  <div class="mcard">
+    <div class="mhead"><h3>👛 Wallet — <b id="wName" class="mono"></b></h3><button type="button" class="ibtn" id="btnCloseModal" title="Fermer" aria-label="Fermer">✕</button></div>
+    <div class="mstats">
+      <div><label>Solde</label><b id="wBal">–</b></div>
+      <div><label>Équité</label><b id="wEq">–</b></div>
+      <div><label>Réseau</label><b class="small">Kraken · exécution papier</b></div>
+    </div>
+    <div class="small" style="margin-top:4px">
+      <b>Équité ≈</b> <span id="wEqEur">–</span>
+      <b style="margin-left:10px">Solde ≈</b> <span id="wBalEur">–</span>
+    </div>
+    <div class="fld"><label>Clés API Kraken</label><div class="krow"><span id="wKeys">—</span></div><div class="hint" id="wKeysMsg"></div></div>
+  </div>
+</div>
+
+<div id="toastContainer" aria-live="polite"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+'use strict';
+
+/* ══ Helpers & état global ═══════════════════════════════ */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fmt  = (n, d = 2) => { n = Number(n); return isFinite(n) ? n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}) : '–'; };
+const pdec = p => (p >= 100 ? 2 : p >= 1 ? 3 : p >= 0.1 ? 4 : 5);
+const eurFmt  = n => new Intl.NumberFormat('fr-FR', { style:'currency', currency:'EUR' }).format(Number(n) || 0);
+const getRate = () => Number(state?.eurRate || 1) || 1;
+const rateOk  = () => !!(state && state.eurRateAt > 0 && Number(state.eurRate) > 0);
+const eurOf   = usd => rateOk() ? '≈ ' + eurFmt(Number(usd) * getRate()) : '–';
+const esc     = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+
+let state         = null;
+/* SÉCURITÉ : clé admin en MÉMOIRE uniquement — plus de persistance localStorage
+   (elle finissait dans l'historique du navigateur). Re-demandée après rechargement. */
+let apiKey        = '';
+try { localStorage.removeItem('adminKey'); } catch(_){}   // purge d'une éventuelle clé persistée par une ancienne version
+let currentSymbol = 'BTCUSD';
+let candleChart   = null, candleSeries = null, perfChart = null, eqtyChart = null;
+const prevPrices  = {};                   // sym → dernier prix (flash)
+const candles     = new Map();            // sym → [{time,open,high,low,close}] — VRAIES bougies M1 (serveur/Kraken)
+const loadedSyms  = new Set();            // symboles dont l'historique réel a été demandé/chargé
+let selSeq        = 0;                    // garde de concurrence des chargements asynchrones
+let socketOk      = false;                // WS serveur actif ? (sinon repli polling)
+const MODE_FR     = { off:'désactivé', conservative:'conservateur', hybrid:'hybride', aggressive:'agressif' };
+
+function toast(msg, type='info'){
+  const box = $('#toastContainer');
+  while (box.children.length > 6) box.firstChild.remove();
+  const el = document.createElement('div');
+  el.className = `toast ${type==='ok'?'toast-ok':type==='err'?'toast-err':''}`;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 4200);
+}
+
+/* ══ API helper (header x-api-key) ═══════════════════════ */
+async function adminCall(url, body, meth='POST'){
+  const opts = { method: meth, headers: { 'Content-Type':'application/json', 'x-api-key': apiKey } };
+  if (body !== undefined) opts.body = JSON.stringify(body);
+  const r = await fetch(url, opts);
+  let j = {}; try { j = await r.json(); } catch(_){}
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+
+/* ══ Courbes (Chart.js) — equity & performance ═══════════ */
+function initLineCharts(){
+  if (typeof Chart === 'undefined') return false;
+  const perfC = $('#perfCanvas'), eqtyC = $('#eqtyCanvas');
+  const axis = { grid:{ color:'rgba(148,163,184,.07)' }, ticks:{ color:'#7c8aa0', maxRotation:0, autoSkip:true, maxTicksLimit:7 } };
+  eqtyChart = new Chart(eqtyC, {
+    type:'line',
+    data:{ labels:[], datasets:[{ label:'Équité (USD)', data:[], borderColor:'#4f8cff', backgroundColor:'rgba(79,140,255,.10)', borderWidth:2, pointRadius:0, fill:true, tension:.3 }] },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ display:false } },
+      scales:{ x:Object.assign({},axis), y:Object.assign({},axis,{ ticks:{ color:'#7c8aa0', callback:v=>'$'+Number(v).toLocaleString('fr-FR',{maximumFractionDigits:0}) } }) } }
+  });
+  perfChart = new Chart(perfC, {
+    type:'line',
+    data:{ labels:[], datasets:[{ label:'Performance (%)', data:[], borderColor:'#22c55e', backgroundColor:'rgba(34,197,94,.10)', borderWidth:2, pointRadius:0, fill:true, tension:.3 }] },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ display:false } },
+      scales:{ x:Object.assign({},axis), y:Object.assign({},axis,{ ticks:{ color:'#7c8aa0', callback:v=>v+'%' } }) } }
+  });
+  return true;
+}
+
+let chartCD = 0;
+function updateLineCharts(data){
+  if (!data?.equityHistory || !perfChart || !eqtyChart) return;
+  clearTimeout(chartCD);
+  chartCD = setTimeout(() => {
+    const h = data.equityHistory, v0 = h[0].v > 0 ? h[0].v : null;
+    const lbl = h.map(p => new Date(p.t*1000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+    eqtyChart.data.labels = lbl;  perfChart.data.labels = lbl.slice();
+    eqtyChart.data.datasets[0].data = h.map(p => p.v);
+    perfChart.data.datasets[0].data = h.map(p => v0 ? Math.round((p.v-v0)/v0*10000)/100 : 0);
+    eqtyChart.update(); perfChart.update();
+  }, 150); // debounce
+}
+
+/* ══ Bougies (LightweightCharts) — M1 RÉELLES (historique Kraken + flux live) ═ */
+function initLWC(){
+  if (typeof LightweightCharts === 'undefined') return false;
+  const box = $('#candleChart');
+  box.innerHTML = '';                                        // remplace le placeholder
+  candleChart = LightweightCharts.createChart(box, {
+    autoSize: true,
+    layout:{ background:{ color:'transparent' }, textColor:'#9aa4bf', fontSize:12 },
+    grid:{ vertLines:{ color:'rgba(148,163,184,.06)' }, horzLines:{ color:'rgba(148,163,184,.06)' } },
+    timeScale:{ timeVisible:true, secondsVisible:false },
+    localization:{ locale:'fr-FR' }
+  });
+  // API v5 : addCandlestickSeries() a été supprimé → addSeries(CandlestickSeries, …)
+  candleSeries = candleChart.addSeries(LightweightCharts.CandlestickSeries, {
+    upColor:'#22c55e', downColor:'#ef4444',
+    wickUpColor:'rgba(34,197,94,.85)', wickDownColor:'rgba(239,68,68,.85)',
+    borderVisible:false
+  });
+  candleChart.subscribeCrosshairMove(p => {
+    const d = (p && p.seriesData) ? p.seriesData.get(candleSeries) : null;
+    $('#candleInfo').innerHTML = ohlcHtml(d || lastCandle());
+  });
+  /* Zoom molette sur le graphique (molette vers le bas = zoom out) */
+function bindWheelZoom(){
+  const box = $('#candleChart'); if (!box || !box.addEventListener) return;
+  box.addEventListener('wheel', e => {
+    if (!candleChart || !currentSymbol) return;
+    const a = candles.get(currentSymbol); if (!a || !a.length) return;
+    let r = null; try { r = candleChart.timeScale().getVisibleLogicalRange(); } catch(_){}
+    if (!r){ try { candleChart.timeScale().fitContent(); } catch(_){} maybeLiveBtn(); return; }
+    e.preventDefault();
+    const center = (r.from + r.to) / 2;
+    let span = Math.max(6, Math.min(a.length + 40, (r.to - r.from) * (e.deltaY > 0 ? 1.18 : 1/1.18)));
+    const ratio = ((center - r.from) / ((r.to - r.from) || 1));
+    let from = center - span * ratio; if (from < -8) from = -8;
+    try { candleChart.timeScale().setLogicalRange({ from, to: from + span }); } catch(_){}
+    maybeLiveBtn();
+  }, { passive:false });
+}
+bindWheelZoom();
+  // Si l'état est déjà arrivé avant le chargement de la lib → on charge le symbole courant
+  loadedSyms.clear();
+  if (state && state.pairs && state.pairs.length) selectSymbol(currentSymbol); else hideLiveBtn();
+  return true;
+}
+
+function lastCandle(){ const a = candles.get(currentSymbol); return (a && a.length) ? a[a.length-1] : null; }
+
+function ohlcHtml(c){
+  if (!c) return '<span class="muted">en attente de données réelles…</span>';
+  const up = c.close >= c.open, ch = (c.close - c.open) / c.open * 100;
+  const dO = pdec(c.open), dH = pdec(c.high), dL = pdec(c.low), dC = pdec(c.close);
+  return `O <b>${fmt(c.open,dO)}</b>&nbsp;&nbsp;H <b>${fmt(c.high,dH)}</b>&nbsp;&nbsp;L <b>${fmt(c.low,dL)}</b>&nbsp;&nbsp;C <b class="${up?'px-up':'px-down'}">${fmt(c.close,dC)}</b>`
+       + `&nbsp;&nbsp;<span class="${up?'px-up':'px-down'}">${ch>=0?'+':''}${fmt(ch,2)} %</span>`;
+}
+
+function syncTabActive(){ $$('.cbtn').forEach(b => b.classList.toggle('active', b.dataset.sym === currentSymbol)); }
+
+/* Charge l'histoire M1 RÉELLE (REST /api/klines) puis suit le flux 'kline' du serveur */
+async function selectSymbol(sym){
+  if (!sym) return;
+  currentSymbol = sym;
+  $('#curSym').textContent = sym.replace(/USDT$|USD$/,'');
+  syncTabActive(); hideLiveBtn();
+  if (!candleSeries) return;                                 // lib pas prête : initLWC relancera au chargement
+
+  const tok = ++selSeq;
+  try {
+    const r = await fetch('/api/klines/' + encodeURIComponent(sym));
+    let arr = (r.ok ? await r.json() : []); if (!Array.isArray(arr)) arr = [];
+    if (tok !== selSeq) return;                              // un autre symbole a été choisi pendant le chargement
+    const live = candles.get(sym);                           // évènements reçus pendant le fetch → on les garde s'ils sont plus récents
+    /* FIX : fusion complète — l'ancienne version ne poussait que la DERNIÈRE bougie live, perdant celles
+       arrivées entre le début et la fin du fetch (et tout le flux si l'historique REST était vide). */
+    if (live && live.length){
+      const lt = arr.length ? arr[arr.length-1].time : -1;
+      for (const c of live) if (c.time > lt) arr.push(c);
+    }
+    candles.set(sym, arr);
+    candleSeries.setData(arr.slice());                       // ← données COMPLÈTES et RÉELLES
+    const lc = lastCandle();
+    $('#candleInfo').innerHTML = ohlcHtml(lc);
+    try { if (arr.length) candleChart.timeScale().fitContent(); } catch(_){}
+    if (arr.length) loadedSyms.add(sym);                     // ✓ marqué "chargé" seulement si l'historique réel est arrivé
+  } catch(_) {
+    if (tok === selSeq && !lastCandle()) $('#candleInfo').textContent = 'historique indisponible — reconnexion…';
+  }
+  maybeLiveBtn();
+}
+
+/* Flux live : bougie M1 réelle poussée par le serveur (WebSocket Kraken → socket.io) */
+function onKline(ev){
+  if (!ev || !ev.s || !ev.c) return;
+  let a = candles.get(ev.s); if (!a){ a = []; candles.set(ev.s, a); }
+  const last = a[a.length-1];
+  /* FIX : capacité alignée sur le buffer serveur (~24 h de M1) au lieu de 500 bougies */
+  if (last && last.time === ev.c.time) a[a.length-1] = ev.c; else { a.push(ev.c); if (a.length > 1500) a.shift(); }
+  if (ev.s !== currentSymbol || !candleSeries) return;
+  try { candleSeries.update(ev.c); } catch(_){}
+  $('#candleInfo').innerHTML = ohlcHtml(lastCandle());
+  maybeLiveBtn();
+}
+
+/* Repli SANS WebSocket (polling HTTP uniquement) : on reconstruit la bougie en cours
+   depuis le vrai prix /api/state — jamais de valeur inventée. */
+function applyLocalTick(d){
+  if (socketOk || !candleSeries) return;
+  const p = (d && d.pairs || []).find(x => x.symbol === currentSymbol);
+  if (!p || p.price == null) return;
+  let a = candles.get(p.symbol);
+  const nowB = Math.floor(Date.now()/1000/60)*60, px = p.price;
+  if (!a){ a = [{ time:nowB, open:px, high:px, low:px, close:px }]; candles.set(p.symbol, a); }
+  else {
+    const c = a[a.length-1];
+    if (c.time < nowB) a.push({ time:nowB, open:c.close, high:Math.max(c.close,px), low:Math.min(c.close,px), close:px });
+    else { c.close = px; if (px > c.high) c.high = px; if (px < c.low) c.low = px; }
+  }
+  if (a.length > 1500) a.shift();   // FIX : idem onKline — capacité ~24 h de M1
+  try { candleSeries.update(a[a.length-1]); } catch(_){}
+  maybeLiveBtn();
+}
+
+function hideLiveBtn(){ const b = $('#btnLiveJump'); if (b) b.classList.add('hidden'); }
+function maybeLiveBtn(){
+  const btn = $('#btnLiveJump');
+  if (!candleChart || !$('#btnFitZoom')) return;
+  const a = candles.get(currentSymbol);
+  try {
+    const r = candleChart.timeScale().getVisibleLogicalRange();
+    btn.classList.toggle('hidden', !(r && a && r.to < a.length - 0.5));
+  } catch(_){ btn.classList.add('hidden'); }
+}
+
+function refreshPx(p){
+  const el = $('#lastPx'), de = $('#pxDelta'), eurEl = $('#lastPxEur');
+  if (!p || p.price == null){
+    el.textContent = '–'; el.className = '';
+    de.textContent = 'Δ – % · 24 h'; de.style.color = '';
+    if (eurEl) eurEl.textContent = '';
+    return;
+  }
+  const up = p.price >= (p.prevPrice ?? p.price);
+  el.textContent = fmt(p.price, pdec(p.price));
+  el.className = up ? 'px-up' : 'px-down';
+  de.textContent = `Δ ${p.change24h>=0?'+':''}${fmt(p.change24h,2)} % · 24 h`;
+  de.style.color = p.change24h >= 0 ? 'var(--g)' : 'var(--r)';
+  if (eurEl) eurEl.textContent = eurOf(p.price);
+}
+
+/* Sélecteurs de symboles — générés depuis les paires du serveur */
+let tabsBuilt = false;
+function ensureSymTabs(pairs){
+  const syms = (pairs || []).map(p => p.symbol);
+  if (tabsBuilt && $('#symTabs').dataset.sig === syms.join(',')) return;
+  const box = $('#symTabs');
+  box.innerHTML = '';
+  syms.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cbtn'; b.dataset.sym = s; b.textContent = s.replace(/USDT$|USD$/,'');
+    b.setAttribute('role','tab');
+    b.onclick = () => selectSymbol(s);
+    box.appendChild(b);
+  });
+  box.dataset.sig = syms.join(','); tabsBuilt = true;
+}
+
+/* ══ Marchés — cartes paires (re-render léger à 1 Hz) ═══════ */
+function renderPairs(data){
+  const wrap = $('#pairs'), pairs = data.pairs || [];
+  $('#marketsCount').textContent = `${pairs.length} paires · ${data.isRunning?'live':'pause'}`;
+  if (!pairs.length){ wrap.innerHTML = '<div class="pair-card" style="color:var(--muted)">Aucune paire disponible.</div>'; return; }
+
+  /* SÉCURITÉ : symboles et sides proviennent de la config ou des bots → échappés via esc() avant innerHTML */
+  const html = pairs.map(p => {
+    const rd   = !!p.ready && p.price != null;                // cours réel reçu ?
+    const dec  = rd ? pdec(p.price) : 2;
+    const prev = prevPrices[p.symbol];
+    const up   = p.price >= (prev ?? p.price);
+    const fl   = prev == null ? '' : (p.price > prev ? 'flash-up' : (p.price < prev ? 'flash-dn' : ''));
+    const rsiPct = rd ? Math.max(0, Math.min(100, p.rsi || 0)) : 0;
+    let pos;
+    if (p.position){
+      const q = p.position;
+      pos = `<div class="pos-box ${esc(q.side)}">
+        <div class="row"><b>${esc(q.side)}</b><span>${fmt(q.qty,4)} @ ${fmt(q.entry,dec)}</span></div>
+        <div class="row"><span>SL ${fmt(q.stopLoss,dec)} · TP ${fmt(q.takeProfit,dec)}${q.breakeven?' · BE ✓':''}</span></div>
+        <div class="row"><span class="uPnL ${q.upnl>=0?'up':'down'}">uPnL ${q.upnl>=0?'+$':'–$'}${fmt(Math.abs(q.upnl))}</span>
+          <button type="button" class="btn sm danger" data-sym="${esc(p.symbol)}" data-act="CLOSE">✖ Fermer</button></div>
+      </div>`;
+    } else if (p.tradeable) {
+      pos = `<div style="display:flex;gap:6px;margin-top:2px">
+        <button type="button" class="btn sm ok"     data-sym="${esc(p.symbol)}" data-act="BUY">BUY</button>
+        <button type="button" class="btn sm danger" data-sym="${esc(p.symbol)}" data-act="SELL">SELL</button></div>`;
+    } else {
+      /* FIX : paire sans bot actif (affichée via le flux marchés) — pas de boutons, sinon /api/trade renverrait une erreur */
+      pos = `<div class="small muted" style="margin-top:2px">aucun bot actif sur cette paire</div>`;
+    }
+
+    return `<div class="pair-card">
+      <div class="pair-head"><b>${esc(p.symbol)}</b>${rd?'🟢':'🔴'}${rd?'':' · attente des données…'}
+        <span class="chg ${rd ? (p.change24h>=0?'up':'down') : ''}">${rd ? `${p.change24h>=0?'+':''}${fmt(p.change24h,2)} %` : '— · 24 h'}</span></div>
+      <div class="price ${rd ? (up?'px-up':'px-down') : 'muted'} ${fl}">${rd ? fmt(p.price,dec) : '—'}</div>
+      ${rd ? `<div class="small muted">${eurOf(p.price)}</div>` : '<div class="small muted">–</div>'}
+      <div class="ind-grid">
+        <div><span>RSI</span><b>${rd ? fmt(p.rsi,1) : '–'}</b></div>
+        <div><span>ADX</span><b>${rd ? fmt(p.adx,1) : '–'}</b></div>
+        <div><span>MACD h</span><b>${rd ? `${p.macdHist>=0?'+':''}${fmt(p.macdHist, pdec(Math.abs(p.macdHist)||1))}` : '–'}</b></div>
+        <div><span>ATR</span><b>${rd ? fmt(p.atr, pdec(p.atr)||4) : '–'}</b></div>
+      </div>
+      <div class="rsi-bar"><i style="width:${rsiPct}%"></i></div>
+      ${pos}
+      ${p.lastDecision ? `<div class="lastSig">Dernier signal : <b>${esc(p.lastDecision.action)}</b><span class="muted"> (${esc(p.lastDecision.source||'—')})</span></div>` : ''}
+    </div>`;
+  }).join('');
+
+  wrap.innerHTML = html;
+  pairs.forEach(p => { if (p.price != null) prevPrices[p.symbol] = p.price; });   // après le render (flash)
+}
+
+/* ══ Pool de bots — patch ciblé (préserve la saisie en cours) ══ */
+const botRows = new Map();
+let lastBotSig = '';
+
+/* ── Suivi de mutation (fork) : paramètre muté avant/après + résultats réalisés
+   une fois la fenêtre d'évaluation atteinte. Fenêtre post-fork STRICTE : seuls les
+   trades OUVERTS après le fork et clôturés ensuite sont comptés ; les anciens trades
+   sans date d'ouverture ne sont jamais attribués arbitrairement (signale « non
+   comparables »). Résultat OBSERVÉ, jamais causal — et jamais utilisé pour ajuster
+   les seuils de fork/suppression. ── */
+const fmtGeneVal = v => isFinite(Number(v)) ? Number(v).toLocaleString('fr-FR', { maximumFractionDigits: 6 }) : '–';
+
+function mutationHtml(m){
+  if (!m || m.param == null) return '';
+  let h = `<div>gén. ${esc(m.generation)} · muté&nbsp;: <b>${esc(m.param)}</b>&nbsp;${fmtGeneVal(m.from)} → ${fmtGeneVal(m.to)}</div>`;
+  if (!m.ready){
+    const n = Math.min(Number(m.child?.trades) || 0, m.windowTrades);
+    h += `<div>Évaluation : <b>${n}/${m.windowTrades}</b> trades ouverts après le fork et clôturés</div>`;
+    return h;
+  }
+  const c = m.child || {};
+  if (m.note){
+    h += `<div>PnL net ${fmt(c.netPnl)} $ · expectancy ${fmt(c.expectancy)} $/trade · PF ${c.profitFactor ?? '–'} · réussite ${c.winRate != null ? fmt(c.winRate,2)+' %' : '–'} · drawdown ${fmt(c.maxDrawdown)} $${c.maxDrawdownPercent != null ? ' ('+fmt(c.maxDrawdownPercent,2)+' %)' : ''}</div>`;
+    h += `<div class="warn">⚠ ${esc(m.note)}</div>`;
+  } else {
+    const p = m.parent || {};
+    h += `<table class="bmut-tbl"><tr><th></th><th>Enfant</th><th>Parent</th></tr>
+      <tr><td>PnL net (frais inclus)</td><td>${fmt(c.netPnl)} $</td><td>${fmt(p.netPnl)} $</td></tr>
+      <tr><td>Expectancy / trade</td><td>${fmt(c.expectancy)} $</td><td>${fmt(p.expectancy)} $</td></tr>
+      <tr><td>Profit factor</td><td>${c.profitFactor ?? '–'}</td><td>${p.profitFactor ?? '–'}</td></tr>
+      <tr><td>Taux de réussite</td><td>${c.winRate != null ? fmt(c.winRate,2)+' %' : '–'}</td><td>${p.winRate != null ? fmt(p.winRate,2)+' %' : '–'}</td></tr>
+      <tr><td>Drawdown max</td><td>${fmt(c.maxDrawdown)} $${c.maxDrawdownPercent != null ? ' ('+fmt(c.maxDrawdownPercent,2)+' %)' : ''}</td><td>${fmt(p.maxDrawdown)} $${p.maxDrawdownPercent != null ? ' ('+fmt(p.maxDrawdownPercent,2)+' %)' : ''}</td></tr>
+    </table>`;
+  }
+  h += `<div class="disc">Drawdown calculé sur le PnL réalisé des trades clôturés — ni valeur du compte, ni pertes latentes.</div>`;
+  h += `<div class="disc">Résultat observé sur la période post-fork (trades ouverts après le fork) — pas une preuve de causalité.</div>`;
+  return h;
+}
+
+function renderBots(data){
+  const ps = data.poolState || {}, ids = Object.keys(ps), sig = ids.join('|');
+
+  if (sig !== lastBotSig){                        // structure changée → reconstruction seule
+    $('#botList').innerHTML = ''; botRows.clear();
+    for (const id of ids){
+      const b = ps[id]; if (!b) continue;
+      const card = document.createElement('div');
+      card.className = 'bot-card'; card.dataset.id = id;
+      /* SÉCURITÉ : id/multiplicateur peuvent provenir de l'API → échappés via esc() dans les attributs */
+      card.innerHTML = `
+        <div class="bc-top"><span class="bdot"></span><b></b><small></small>
+          <span class="bc-acts">
+            <button type="button" class="ibtn af${b.autoForkEnabled ? ' on' : ''}" data-id="${esc(id)}" data-act="autofork" title="Auto-fork de CE bot (réglage individuel — indépendant du contrôle global) · cliquer pour basculer" aria-label="Auto-fork individuel de ${esc(id)}">🔀</button>
+            <button type="button" class="ibtn" data-id="${esc(id)}" data-act="wallet" title="Wallet / clés API de ${esc(id)}" aria-label="Wallet de ${esc(id)}">👛</button>
+            <button type="button" class="ibtn" data-id="${esc(id)}" data-act="fork"   title="Créer un fork (fourchette)" aria-label="Fork de ${esc(id)}">⑂</button>
+            <button type="button" class="ibtn danger" data-id="${esc(id)}" data-act="kill" title="Supprimer le bot" aria-label="Supprimer ${esc(id)}">✕</button>
+          </span></div>
+        <div class="bc-bottom">
+          <div class="bv"><label>Solde</label><b class="bbal"></b><small class="bbaleur small muted"></small></div>
+          <div class="bv"><label>Équité</label><b class="beq"></b><small class="beqeur small muted"></small></div>
+          <button type="button" class="btn sm" data-id="${esc(id)}" data-act="mult" title="Appliquer le multiplicateur de fourchettes">×<input type="number" class="multin" min="0.1" max="50" step="0.05" value="${esc(b.forkMultiplier ?? 1)}" aria-label="Multiplicateur fork de ${esc(id)}"></button>
+        </div>
+        <div class="bmut"></div>`;
+      card.querySelector('.bc-top > b').textContent = id;
+      card.querySelector('.bc-top small').textContent = b.strategyName || 'N/A';
+      $('#botList').appendChild(card);
+      botRows.set(id, { dot:card.querySelector('.bdot'), af:card.querySelector('.ibtn.af'), bal:card.querySelector('.bbal'), eq:card.querySelector('.beq'), baleur:card.querySelector('.bbaleur'), eqeur:card.querySelector('.beqeur'), mut:card.querySelector('.bmut'), mutSig:'' });
+    }
+    lastBotSig = sig;
+  }
+
+  let sB = 0, sE = 0, nAct = 0;
+  for (const id of ids){
+    const b = ps[id]; if (!b) continue;
+    sB += b.balance || 0; sE += b.equity || 0; if (b.isRunning) nAct++;
+    const r = botRows.get(id);
+        if (r){ r.dot.classList.toggle('on', !!b.isRunning);
+            if (r.af) r.af.classList.toggle('on', !!b.autoForkEnabled);   // réglage individuel de CE bot
+            r.bal.textContent = '$'+fmt(b.balance);  r.eq.textContent = '$'+fmt(b.equity);
+            r.baleur.textContent = eurOf(b.balance); r.eqeur.textContent = eurOf(b.equity);
+            const m = b.mutation;
+            const msig = m ? [m.param, m.from, m.to, m.generation, m.ready, m.child?.trades, m.note, m.parent?.trades, m.parent?.unattributedTrades, m.child?.unattributedTrades].join('|') : '';
+            if (msig !== r.mutSig){ r.mutSig = msig; r.mut.innerHTML = mutationHtml(m); } }
+  }
+  $('#totCount').textContent = `${nAct}/${ids.length}`;
+  $('#totBal').textContent   = '$' + fmt(sB);
+  $('#totEq').textContent    = '$' + fmt(sE);
+  $('#totEur').textContent = `Solde ${eurOf(sB)} · Équité ${eurOf(sE)}`;
+}
+
+/* ══ Modale wallet (clés API du bot) ═══════════════════════ */
+async function openWallet(id){
+  try {
+    const r = await adminCall(`/api/botpool/wallet/${id}`, undefined, 'GET');
+    const b = state?.poolState?.[id];
+    $('#wName').textContent = id;
+    $('#wBal').textContent  = b ? '$'+fmt(b.balance) : '–';
+    $('#wEq').textContent   = b ? '$'+fmt(b.equity)  : '–';
+    // SÉCURITÉ : le serveur ne renvoie plus les valeurs des clés — seulement leur état de configuration.
+    $('#wKeys').textContent   = `API ${r.apiKeyConfigured ? '✓' : '✗'} · Secret ${r.secretKeyConfigured ? '✓' : '✗'}`;
+    $('#wKeysMsg').textContent = r.message || '';
+    $('#modal').style.display = 'grid';
+    $('#wEqEur').textContent  = rateOk() ? '≈ € ' + eurFmt(Number(b?.equity  || 0) * getRate()) : '–';
+    $('#wBalEur').textContent = rateOk() ? '≈ € ' + eurFmt(Number(b?.balance || 0) * getRate()) : '–';
+
+  } catch(e){ toast('Erreur wallet : '+e.message, 'err'); }
+}
+
+
+/* ══ Actions marché (payload : {symbol, side}) — exécutées sur le vrai cours ══ */
+async function doTrade(sym, side){
+  try {
+    const r = await adminCall('/api/trade', { symbol: sym, side });
+    toast(side === 'CLOSE'
+      ? `Clôture de ${sym} · PnL net ${(r.profit>=0?'+$':'–$')}${fmt(Math.abs(r.profit))}`
+      : `Ordre ${side} sur ${sym} envoyé ✓`, 'ok');
+  } catch(e){ toast('Erreur API : '+e.message, 'err'); }
+}
+
+/* ══ Console de logs (insertion sûre) ══════════════════════ */
+function addLog(e){
+  const box = $('#logBox'), el = document.createElement('div');
+  el.className = 'lne';
+  const lv = String(e.level || 'info');   // SÉCURITÉ : le niveau peut provenir de l'API → échappé avant innerHTML
+  el.innerHTML = `<span class="lt">[${new Date(e.t).toLocaleTimeString('fr-FR')}]</span><span class="lv ${esc(lv)}">${esc(lv.toUpperCase())}</span>`;
+  const msg = document.createElement('span');
+  msg.className = 'lmsg';
+  msg.textContent = String(e.message ?? '');          // textContent → pas d'injection
+  el.appendChild(msg);
+  box.appendChild(el);
+  while (box.children.length > 300) box.firstChild.remove();
+  if ($('#asC').checked) box.scrollTop = box.scrollHeight;
+}
+
+/* ══ Update UI principale ═════════════════════════════════ */
+function updateStatsBar(d){
+  const mm = d.metrics || {};
+  $('#statsBar').textContent =
+    `Gains ${mm.wins ?? '–'} · Pertes ${mm.losses ?? '–'} · Trades ${mm.trades ?? '–'} · Frais $${fmt(mm.feesPaid)} · PnL moyen +$${fmt(Math.max(0, mm.avgWin))} / –$${fmt(Math.abs(mm.avgLoss || 0))}`;
+}
+
+function updateUI(d){
+  if (!d) return;
+  state = d;
+
+  /* KPIs */
+  $('#kB').textContent = '$' + fmt(d.balance);
+  $('#kE').textContent = '$' + fmt(d.equity);
+  const pnl = d.metrics?.totalProfit ?? 0, eP = $('#kPnl');
+  eP.textContent = (pnl>=0?'+$':'–$') + Math.abs(pnl).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  eP.style.color = pnl >= 0 ? 'var(--g)' : 'var(--r)';
+  $('#kPnlEur').textContent = eurOf(pnl);
+  $('#kW').textContent = d.metrics?.winRate == null ? '–' : fmt(d.metrics.winRate,1)+' %';
+  const ddEl = $('#kDd');
+  ddEl.textContent = fmt(d.drawdown||0,2)+' %';
+  ddEl.style.color = (d.drawdown||0) > 5 ? 'var(--r)' : 'var(--muted)';
+  $('#kPos').textContent = d.openPositions ?? (d.pairs||[]).filter(p=>p.position).length;
+  $('#kEur').textContent  = eurOf(d.equity  || 0);
+  $('#kBEur').textContent = eurOf(d.balance || 0);
+  const eb = $('#eurBadge');
+  if (eb){
+    if (d.eurRateAt > 0 && Number(d.eurRate) > 0){
+      const age = Math.max(0, Math.round((Date.now() - d.eurRateAt) / 1000));
+      eb.textContent = `1 $ = ${Number(d.eurRate).toLocaleString('fr-FR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} € · ${age} s${d.eurRateSrc ? ' · ' + d.eurRateSrc : ''}`;
+      eb.style.color = age > 90 ? 'var(--w)' : 'var(--muted)';
+    } else { eb.textContent = '1 $ = – € (taux en cours…)'; eb.style.color = 'var(--muted)'; }
+  }
+;
+
+
+  /* Badges */
+  const ai = d.ai || { mode:'hybrid', circuit:'closed' };
+  const circ = ({ closed:['fermé','ok'], 'half-open':['demi-ouvert','warn'], open:['ouvert','err'] })[ai.circuit] || ['inconnu','warn'];
+  $('#aiBadge').textContent = `🧠 IA : ${MODE_FR[ai.mode]||ai.mode} · circuit ${circ[0]}`;
+  $('#aiBadge').className = 'badge ' + circ[1];
+  const rc = $('#runChip');
+  rc.textContent = d.isRunning ? '● LIVE' : '⏸ PAUSE';
+  rc.className  = 'badge ' + (d.isRunning ? 'ok' : 'warn');
+
+  /* Contrôle GLOBAL des forks automatiques (arrêt d'urgence) : état ACTIF/INACTIF + bouton de bascule.
+     Distinct du réglage individuel de chaque bot (bouton 🔀 sur la carte) — le global ne les modifie jamais. */
+  if (typeof d.autoForkEnabled === 'boolean') {
+    autoForkState = d.autoForkEnabled;
+    const afBadge = $('#autoForkBadge');
+    afBadge.textContent = d.autoForkEnabled ? '🔀 global : ACTIF' : "🔀 global : INACTIF (arrêt d'urgence)";
+    afBadge.className   = 'badge ' + (d.autoForkEnabled ? 'ok' : 'warn');
+    const afBtn = $('#btnAutoForkToggle');
+    afBtn.textContent = d.autoForkEnabled ? "⏸ Arrêt d'urgence des auto-forks" : '▶ Réautoriser les auto-forks';
+    afBtn.className   = 'btn sm ' + (d.autoForkEnabled ? 'danger' : 'ok');
+  }
+
+  /* Boutons globaux */
+  $('#btnPauseBtn').disabled  = !d.isRunning;
+  $('#btnResumeBtn').disabled =  d.isRunning;
+  $('#btnKillBtn').disabled   = !d.isRunning;
+
+  /* Marchés + chandelles — chargement de l'historique RÉEL une fois par symbole */
+  const pairs = d.pairs || [];
+  ensureSymTabs(pairs);
+  if (pairs.length){
+    let cp = pairs.find(x => x.symbol === currentSymbol) || null;
+    if (!cp && loadedSyms.size === 0){ selectSymbol(pairs[0].symbol); }          // 1re liste serveur → ancrage sur le premier symbole disponible
+    cp = pairs.find(x => x.symbol === currentSymbol) || null;
+    refreshPx(cp); syncTabActive(); maybeLiveBtn();
+    if (candleSeries && !loadedSyms.has(currentSymbol)) selectSymbol(currentSymbol);
+  }
+  renderPairs(d);
+  renderBots(d);
+  updateLineCharts(d);
+  updateStatsBar(d);
+  if (!socketOk) applyLocalTick(d);          // repli sans WS : bougies construites depuis les VRAIS prix /api/state
+}
+
+/* ══ Socket + repli HTTP en cas de déconnexion ═════════════ */
+let pollTimer = null;
+const startPoll = () => { if (pollTimer) return;
+  pollTimer = setInterval(async () => { try { updateUI(await (await fetch('/api/state')).json()); } catch(_){} }, 2000); };
+const stopPoll  = () => { if (pollTimer){ clearInterval(pollTimer); pollTimer = null; } };
+
+if (typeof io !== 'undefined'){
+  const socket = io();                                   // même origine → /socket.io auto
+  socket.on('connect',    () => { stopPoll(); socketOk = true; $('#netBadge').className = 'dot on';  toast('Connecté au serveur ✓','ok'); });
+  socket.on('disconnect', () => { startPoll(); socketOk = false; $('#netBadge').className = 'dot off';
+                                  const r2=$('#runChip'); r2.textContent='⚠ HORS LIGNE'; r2.className='badge err'; });
+  socket.on('state', updateUI);
+  socket.on('log',   addLog);
+  socket.on('kline', onKline);                          // bougies M1 réelles (Kraken → serveur → ici)
+} else {
+  startPoll();
+  toast('Socket.IO indisponible — repli en polling HTTP','err');
+}
+
+/* ══ Réglages (tiroir) ═════════════════════════════════════ */
+const KEY_FR = { RISK_PER_TRADE:'risque/trade', STOP_LOSS_PERCENT:'stop-loss', TAKE_PROFIT_PERCENT:'take-profit',
+                 MAX_LEVERAGE:'levier max', MAX_POSITIONS:'positions max', TRADE_COOLDOWN_MS:'cooldown', AI_MODE:'mode IA' };
+
+async function openSettings(){
+  let c = (state && state.config) || {};
+  try { const r = await adminCall('/api/config', undefined, 'GET'); if (r?.config) c = Object.assign({}, c, r.config); } catch(_){}
+  $('#kCfg').value    = apiKey;
+  $('#cfgRisk').value = c.RISK_PER_TRADE   != null ? (c.RISK_PER_TRADE*100).toFixed(2) : '';
+  $('#cfgSL').value   = c.STOP_LOSS_PERCENT ?? '';
+  $('#cfgTP').value   = c.TAKE_PROFIT_PERCENT ?? '';
+  $('#cfgLev').value  = c.MAX_LEVERAGE      ?? '';
+  $('#cfgMP').value   = c.MAX_POSITIONS     ?? '';
+  $('#cfgCd').value   = c.TRADE_COOLDOWN_MS ? Math.round(c.TRADE_COOLDOWN_MS/60000) : '';
+  $('#cfgAI').value   = c.AI_MODE || 'hybrid';
+  $('#dwr').style.display = 'block';
+}
+
+async function applyCfg(){
+  const num = id => Number($(id).value);
+  if ([num('#cfgRisk'),num('#cfgSL'),num('#cfgTP'),num('#cfgLev'),num('#cfgMP'),num('#cfgCd')].some(v=>!isFinite(v)))
+    return toast('Veuillez renseigner tous les champs numériques.','err');
+
+  apiKey = $('#kCfg').value.trim();   // mémoire uniquement (pas de localStorage)
+
+  const body = {
+    RISK_PER_TRADE:      Math.min(0.2, Math.max(0.001, num('#cfgRisk')/100)),
+    STOP_LOSS_PERCENT:   num('#cfgSL'),
+    TAKE_PROFIT_PERCENT: num('#cfgTP'),
+    MAX_LEVERAGE:        num('#cfgLev'),
+    MAX_POSITIONS:       Math.round(num('#cfgMP')),
+    TRADE_COOLDOWN_MS:   Math.max(1, Math.round(num('#cfgCd')))*60000,
+    AI_MODE:             $('#cfgAI').value
+  };
+  try {
+    const r = await adminCall('/api/config', body, 'PUT');
+    const applied = r.applied || [];
+    toast(applied.length ? `Règles appliquées : ${applied.map(k=>KEY_FR[k]||k).join(', ')}` : 'Aucune modification détectée.','ok');
+    $('#dwr').style.display = 'none';
+    if (state) state.config = Object.assign({}, state.config, body);
+  } catch(e){ toast('Erreur : '+e.message,'err'); }
+}
+
+/* ══ Suivi santé / uptime (+ état du flux marchés réel) ═══ */
+function fmtDur(s){ s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor((s%3600)/60);
+  return h ? `${h} h ${String(m).padStart(2,'0')}` : (m ? `${m} min ${String(s%60).padStart(2,'0')} s` : `${s} s`); }
+
+async function healthTick(){
+  try {
+    const j = await (await fetch('/api/health')).json();
+    const mk = (j.market && !j.market.ws) ? ' · ⚠ MKT' : '';
+    $('#upBadge').textContent = `⏱ ${fmtDur(j.uptime)} · IA ${j.aiActive?'ON':'OFF'}${mk}`;
+    $('#upBadge').style.color = (!j.ok || (j.market && !j.market.ws)) ? 'var(--r)' : (j.aiActive ? 'var(--g)' : 'var(--muted)');
+  } catch(_){ $('#upBadge').textContent = '⚠ serveur inatteignable'; $('#upBadge').style.color='var(--r)'; }
+}
+
+/* ══ Chargement des libs graphiques (double CDN en secours) ═ */
+function loadLib(urls, test, onOk, onFail){
+  let i = 0;
+  (function step(){
+    if (i >= urls.length) return onFail && onFail();
+    const s = document.createElement('script');
+    s.src = urls[i++];
+    s.onload  = () => { if (test()) onOk(); else { s.remove(); step(); } };   // 200 mais pas la bonne lib → suivant
+    s.onerror = () => { s.remove(); step(); };                                 // réseau/CDN HS        → suivant
+    document.head.appendChild(s);
+  })();
+}
+
+loadLib(
+  ['/vendor/lightweight-charts.js',   // FIX : copie locale (node_modules) d'abord — plus de dépendance au CDN
+   'https://unpkg.com/lightweight-charts@5.2.1/dist/lightweight-charts.standalone.production.js',
+   'https://cdn.jsdelivr.net/npm/lightweight-charts@5/dist/lightweight-charts.standalone.production.js'],
+  () => typeof LightweightCharts !== 'undefined',
+  initLWC,
+  () => { $('#candleChart').innerHTML = '<div class="empty">Lightweight Charts indisponible — vérifiez votre connexion (CDN).</div>'; toast('Impossible de charger la librairie des chandelles.','err'); }
+);
+
+loadLib(
+  ['/vendor/chart.umd.js',            // FIX : copie locale (node_modules) d'abord — plus de dépendance au CDN
+   'https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js',
+   'https://unpkg.com/chart.js@4/dist/chart.umd.min.js'],
+  () => typeof Chart !== 'undefined',
+  initLineCharts,
+  () => { [$('#perfCanvas'), $('#eqtyCanvas')].forEach(c => c.parentElement.innerHTML = '<div class="empty">Chart.js indisponible — vérifiez votre connexion (CDN).</div>'); toast('Impossible de charger la librairie des courbes.','err'); }
+);
+
+/* ══ Câblage global + démarrage ════════════════════════════ */
+// Délegation — paires
+$('#pairs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if (b) doTrade(b.dataset.sym, b.dataset.act);
+});
+
+// Délegation — pool de bots
+$('#botList').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  try {
+    if (act === 'wallet') await openWallet(id);
+    else if (act === 'autofork'){
+      const cur = state?.poolState?.[id]?.autoForkEnabled;
+      if (typeof cur !== 'boolean') return toast('État auto-fork inconnu — rechargez la page', 'warn');
+      await adminCall(`/api/botpool/auto-fork/${id}`, { enabled: !cur });   // réglage INDIVIDUEL de ce bot
+      toast(`Auto-fork de ${id} ${!cur ? 'activé' : 'désactivé'} (réglage individuel — le contrôle global est inchangé) ✓`, 'ok');
+    }
+    else if (act === 'fork'){ const r = await adminCall(`/api/botpool/fork/${id}`); toast(r.message || `Fork ${r.botId} créé ✓`,'ok'); }
+    else if (act === 'kill'){
+      if (!confirm(`Supprimer le bot "${id}" ?`)) return;
+      const r = await adminCall(`/api/botpool/kill/${id}`);
+      toast(r.message || `Bot ${id} supprimé ✓`,'ok');
+    } else if (act === 'mult'){
+      const card = b.closest('.bot-card'), v = parseFloat(card.querySelector('.multin').value);
+      if (!isFinite(v) || !(v >= 0.1 && v <= 50)) return toast('Multiplicateur invalide (0.1 – 50).','err');
+      await adminCall(`/api/botpool/fork-multiplier/${id}`, { multiplier: v }, 'PUT');
+      toast(`×${fmt(v,2)} appliqué sur les fourchettes de ${id} ✓`,'ok');
+    }
+  } catch(err){ toast('Erreur : '+err.message,'err'); }
+});
+
+// Graphique — zoom / live
+$('#btnFitZoom')?.addEventListener('click', () => { if (candleChart){ candleChart.timeScale().fitContent(); hideLiveBtn(); } });
+$('#btnLiveJump')?.addEventListener('click', () => {
+  const a = candles.get(currentSymbol);
+  if (!candleSeries || !a) return;
+  try { candleChart.timeScale().setLogicalRange({ from: Math.max(0, a.length-120), to: a.length+4 }); }
+  catch(_){ candleChart.timeScale().fitContent(); }
+  hideLiveBtn();
+});
+
+// Tiroir réglages
+$('#btnCfgBtn').addEventListener('click', openSettings);
+$('#btnApplyCfg').addEventListener('click', applyCfg);
+const hideDwr = () => { $('#dwr').style.display = 'none'; };
+$('#btnCancelCfg').addEventListener('click', hideDwr);
+$('#btnCancelCfg2').addEventListener('click', hideDwr);
+$('#dwr').addEventListener('click', e => { if (e.target === $('#dwr')) hideDwr(); });
+
+// Modale wallet
+const closeModal = () => { $('#modal').style.display = 'none'; };
+$('#btnCloseModal').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if (e.target === $('#modal')) closeModal(); });
+// SÉCURITÉ : plus de boutons « Copier » — le serveur ne renvoie jamais les valeurs des clés.
+
+// Actions globales
+$('#btnPauseBtn').addEventListener('click', () => adminCall('/api/stop',{closeAll:false})
+  .then(() => toast('Bots mis en pause ⏸','ok')).catch(e => toast(e.message,'err')));
+$('#btnKillBtn').addEventListener('click', async () => {
+  if (!confirm('Arrêt total : fermer toutes les positions et arrêter tous les bots ?')) return;
+  try { const r = await adminCall('/api/stop',{closeAll:true});
+        toast(`Arrêt total exécuté${r.closed?` · ${r.closed} position(s) fermée(s)`:''}`,'ok'); }
+  catch(e){ toast(e.message,'err'); }
+});
+$('#btnResumeBtn').addEventListener('click', () => adminCall('/api/resume')
+  .then(() => toast('Bots relancés ▶','ok')).catch(e => toast(e.message,'err')));
+
+// Contrôle global des forks automatiques (admin) — bascule l'état persisté côté serveur.
+let autoForkState = null;   // dernier état connu (mis à jour dans updateUI)
+$('#btnAutoForkToggle').addEventListener('click', async () => {
+  if (autoForkState === null) return toast("État auto-fork inconnu — rechargez la page", 'warn');
+  try {
+    await adminCall('/api/botpool/auto-fork', { enabled: !autoForkState });
+    toast(autoForkState ? "Arrêt d'urgence : nouveaux auto-forks bloqués — réglages individuels des bots inchangés" : 'Nouveaux auto-forks autorisés de nouveau (réglages individuels inchangés)', autoForkState ? 'warn' : 'ok');
+  } catch (e) { toast('Échec bascule auto-fork : ' + e.message, 'err'); }
+});
+
+// Échap ferme tout
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ hideDwr(); closeModal(); } });
+
+/* Init */
+fetch('/api/state').then(r => r.json()).then(updateUI).catch(() => {});   // premier rendu immédiat
+setInterval(healthTick, 30000); healthTick();
+</script>
+</body>
+</html>
