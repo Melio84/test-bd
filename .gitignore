@@ -1,5 +1,9 @@
-".env" 
-"node_modules/" 
+.env
+node_modules/
+
+# Données locales (wallets, état des bots) — ne jamais committer
+data/
+nul
 # Freqtrade rules
 config*.json
 *.sqlite
@@ -124,6 +128,3 @@ target/
 !config_examples/config_freqai.example.json
 
 docker-compose-*.yml
-# données locales dexécution
-/data/
-nul

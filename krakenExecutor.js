@@ -141,7 +141,15 @@ function createKrakenExecutor(env, opts = {}) {
   return {
     mode,
     client,
-    placeOrder: (opts) => client.placeOrder(opts),
+    // FIX : mapping du format « bot » ({symbol, direction, qty}) vers le format client
+    // ({pair, type, volume}) — avant, l'objet du bot était transmis tel quel à client.placeOrder
+    // → pair/type/volume undefined → tout ordre d'ouverture réel échouait côté API.
+    placeOrder: (opts) => client.placeOrder({
+      pair: opts.symbol,
+      type: opts.direction === 'BUY' ? 'buy' : 'sell',
+      ordertype: 'market',
+      volume: opts.qty,
+    }),
     closeOrder: (opts) => client.placeOrder({
       pair: opts.symbol,
       type: opts.direction === 'BUY' ? 'sell' : 'buy',

@@ -524,6 +524,11 @@ class BotAccount extends EventEmitter {
   openPosition(symbol, direction, price, ind, cfg, source = 'signal', entryCandleTs = null) {
     if (this.positions[symbol]) return { ok: false, reason: `position déjà ouverte sur ${symbol}` };
 
+    // FIX : garde haltée-risque AUSSI dans openPosition (avant, seul maybeEnter() la
+    // testait → /api/trade manuel ouvrait des positions alors que le bot était halté).
+    // Un reset manuel passe par resetSafety() qui lève d'abord le halt.
+    if (this.haltedByRisk) return { ok: false, reason: 'bot halté par le contrôle de risque (réinitialisable via Sécurité)' };
+
     const now = Date.now();
     if (now - (this.lastTradeAt[symbol] || 0) < (cfg.cooldownMs ?? 0)) {
       return { ok: false, reason: 'cooldown actif' };
@@ -614,7 +619,12 @@ class BotAccount extends EventEmitter {
     const net = gross - pos.feeOpen - feeClose;
 
     this.balance += pos.margin + gross - feeClose;
-    if (this.balance < 0) this.balance = 0;
+    if (this.balance < 0) {
+      // FIX : le clamp de solde négatif était silencieux — il masquait une perte supérieure
+      // à la marge (devrait être impossible avec le sizing actuel). On le loggue désormais.
+      this.log('warn', `⚠️ solde négatif (${r2(this.balance)}) clampé à 0 après clôture ${symbol}`);
+      this.balance = 0;
+    }
 
     delete this.positions[symbol];
 
@@ -663,6 +673,13 @@ class BotAccount extends EventEmitter {
      est actif (testnet/live + clés). En cas d'échec : log error, jamais de crash du papier. */
   _maybeRealOrder(action, opts) {
     if (!this._executor) return;
+    // FIX : le spot Kraken ne sait pas vendre à découvert — ouvrir une position SELL en
+    // réel échouerait côté API pendant que le papier continuerait (divergence silencieuse).
+    // On refuse l'ordre réel et on le loggue ; le flux papier continue inchangé.
+    if (action === 'open' && opts.direction === 'SELL' && this._executor.mode !== 'paper') {
+      this.log('error', `[exec] ouverture SELL ${opts.symbol} refusée : positions courtes non supportées en spot (EXECUTION_MODE=${this._executor.mode}) — set ALLOW_SHORT=false`);
+      return;
+    }
     const fn = action === 'open' ? this._executor.placeOrder : this._executor.closeOrder;
     fn(opts).catch(e => this.log('error', `[exec] ${action} ${opts.symbol}: ${e.message}`));
   }
@@ -822,8 +839,13 @@ function computeBotStats(bot) {
     if (net >= 0) grossProfit += net;
     else grossLoss += Math.abs(net);
   }
-  // Convention : aucun trade perdant → PF "très élevé" (somme des gains, valeur finie exploitable)
-  const profitFactor = grossLoss > 0 ? grossProfit / grossLoss : (grossProfit > 0 ? grossProfit : 0);
+  // FIX : le PF est un RATIO gains/pertes, jamais une somme en dollars. Aucun trade → 0 ;
+  // pertes uniquement → 0 ; aucun trade perdant (avec trades) → Infinity. Avant, un bot
+  // gagnant avec un gain total < seuil (ex. 30 trades gagnants à +0,50 $) voyait son PF
+  // valoir 0,50 « dollars » → tué par shouldDie() (PF < 0,9) et refusé au fork (PF ≤ 1,2)
+  // alors qu'il était rentable. Les politiques testent déjà Number.isFinite(profitFactor)
+  // → un PF infini passe ces garde sans les bloquer. Côté JSON, Infinity sérialise en null.
+  const profitFactor = trades === 0 ? 0 : (grossLoss > 0 ? grossProfit / grossLoss : Infinity);
 
   // Expectancy = gain moyen par trade (total net / nb trades)
   const expectancy = trades > 0 ? (Number(metrics.totalProfit) || 0) / trades : 0;
@@ -1120,8 +1142,19 @@ class PairEngine {
   async start() {
     if (this.disabled || this.started) return;
 
-    const klines = await fetchKlines(this.symbol, 300, this.interval);
-    for (const c of klines) this.seed(c);
+    // FIX : le seed REST unique tuait le feed définitivement en cas d'échec réseau au
+    // démarrage (throw → connectWs() jamais appelé, bot bloqué sans aucune retry).
+    // Maintenant : quelques retries, puis connexion WS QUOI QU'IL ARRIVE — les bougies
+    // arriveront en direct et l'indicateur deviendra « ready » dès assez de bougies.
+    let klines = null;
+    for (let attempt = 1; attempt <= 5 && !klines; attempt++) {
+      try { klines = await fetchKlines(this.symbol, 300, this.interval); }
+      catch (e) {
+        if (attempt < 5) await new Promise(r => setTimeout(r, 1000 * attempt));
+        else this.bot.pool.log('error', `[${this.bot.id}] seed ${this.symbol} échoué après 5 tentatives : ${e.message} — reprise via WS`);
+      }
+    }
+    if (Array.isArray(klines)) for (const c of klines) this.seed(c);
 
     this.started = true;
     this.connectWs();
@@ -1241,7 +1274,13 @@ class PairEngine {
         this._wsBaseIdx = order[k];   // mémorise l'hôte qui a marché
         const wasDown = !this.bot.pool.connected;
         this.bot.pool.connected = true;
-        if (wasDown) this.bot.pool.log('info', `[${this.bot.id}] 🔌 WS ${this.symbol} (${this.interval}) connecté`);
+        // FIX : resync après REconnexion — l'abonnement est en snapshot:false (pas d'
+        // historique rejoué), donc sans resync l'indicateur restait calculé sur des bougies
+        // périmées (trou de la coupure) et pouvait déclencher des signaux faux.
+        if (this._everConnected) {
+          this.resync().catch(e => this.bot.pool.log('warn', `[${this.bot.id}] resync post-reconnexion ${this.symbol} : ${e.message}`));
+        }
+        this._everConnected = true;
         const intervalMin = INTERVAL_MIN[this.interval] || 60;
         ws.send(JSON.stringify({ method: 'subscribe', params: { channel: 'ohlc', symbol: [krakenWsSymbol(this.symbol)], interval: intervalMin, snapshot: false } }));
       });
@@ -2081,7 +2120,9 @@ class BotPool extends EventEmitter {
     if (!parent || parent.status === 'dead') throw new Error('bot parent introuvable ou dead');
 
     const force = toBool(opts.force, false);
-    const ratio = num(ratioRaw ?? parent.config.forkPolicy?.ratio, 0.4);
+    // FIX : ratio borné à [0.05, 0.95] comme updateForkRatio() — avant, un ratio hors bornes
+    // passé en paramètre (API/manuel) pouvait allouer 100 % du solde parent ou ~0 %.
+    const ratio = Math.min(0.95, Math.max(0.05, num(ratioRaw ?? parent.config.forkPolicy?.ratio, 0.4)));
     const minBot = num(parent.config.minBotBalance, 30);
 
     if (!force) {

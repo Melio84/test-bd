@@ -23,33 +23,16 @@
      2. node verify-kraken.js
    ════════════════════════════════════════════════════════════════════════════ */
 
-const crypto = require('crypto');
+/* FIX : krakenSignature/fetchWithTimeout importés depuis krakenExecutor.js au lieu d'être copiés —
+   la copie dupliquait la signature Kraken dans deux fichiers (risque de divergence si l'une
+   est corrigée sans l'autre). */
+const { krakenSignature, fetchWithTimeout } = require('./krakenExecutor');
 
 try { require('dotenv').config(); } catch (_) { /* pas de dotenv → on utilise process.env */ }
 
 const apiKey = process.env.KRAKEN_API_KEY;
 const secret = process.env.KRAKEN_SECRET_KEY;
 const REST_BASE = 'https://api.kraken.com';
-
-// Signature Kraken v1 — VÉRIFIÉE OFFLINE contre l'exemple connu-bon des docs Kraken.
-function krakenSignature(uriPath, nonce, body, secret) {
-  const sha256  = crypto.createHash('sha256').update(nonce + body).digest();
-  const message = Buffer.concat([Buffer.from(uriPath, 'utf8'), sha256]);
-  const key     = Buffer.from(secret, 'base64');
-  const hmac    = crypto.createHmac('sha512', key);
-  hmac.update(message, 'binary');
-  return hmac.digest('base64');
-}
-
-function fetchWithTimeout(url, init = {}, ms = 10000) {
-  return new Promise((resolve, reject) => {
-    const controller = new AbortController();
-    const t = setTimeout(() => { controller.abort(); reject(new Error(`timeout après ${ms}ms`)); }, ms);
-    Promise.resolve(globalThis.fetch(url, { ...init, signal: controller.signal }))
-      .then((r) => { clearTimeout(t); resolve(r); })
-      .catch((e) => { clearTimeout(t); reject(e); });
-  });
-}
 
 // Construit le body (JSON ou form-encoded) + sa signature.
 function build(uriPath, params, format) {

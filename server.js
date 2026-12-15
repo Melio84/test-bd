@@ -3,7 +3,7 @@
    Dashboard temps réel — Express + Socket.IO
    Marchés : DONNÉES RÉELLES Kraken (REST public + WebSocket)
    ────────────────────────────────────────────────────────
-   Env (.env chargée via dotenv) : PAIRS, INITIAL_BALANCE, TESTNET, PORT, HOST (défaut 127.0.0.1), ADMIN_API_KEY, …
+   Env (.env chargée via dotenv) : PAIRS, INITIAL_BALANCE, EXECUTION_MODE, PORT, HOST (défaut 127.0.0.1), ADMIN_API_KEY, …
    SÉCURITÉ           : écoute locale par défaut (HOST=127.0.0.1). Hôte non local → ADMIN_API_KEY obligatoire.
                         Clé admin uniquement via l'en-tête x-api-key (jamais en query string).
    Lancement          : node server.js
@@ -32,9 +32,11 @@ const { getAiStatus } = require('./aiDecisionMaker');             // mode IA par
 /* ────────────────────────────────────── */
 const DEFAULT_PAIRS = 'BTCUSD,ETHUSD,BNBUSD,SOLUSD,XRPUSD,LTCUSD,DOTUSD,AVAXUSD,DOGEUSD,SHIBUSD';
 
+/* FIX : TESTNET retiré du schéma — le mode d'exécution est piloté par EXECUTION_MODE (paper|testnet|live),
+   lu par krakenExecutor/bot.js. TESTNET n'était utilisé que dans un affichage trompeur (mainnet/testnet
+   selon une variable sans aucun effet sur l'exécution). */
 const envSchema = Joi.object({
     PAIRS:   Joi.string().default(DEFAULT_PAIRS),
-    TESTNET: Joi.string().valid('true', 'false').default('true'),
     PORT:    Joi.number().integer().min(1).max(65535).default(3000)
 }).unknown();
 
@@ -42,7 +44,7 @@ const { error: envErr, value: env } = envSchema.validate(process.env);
 if (envErr) { console.error(`❌ Config invalide : ${envErr.message}`); process.exit(1); }
 
 const PORT    = env.PORT;
-const TESTNET = env.TESTNET === 'true';
+const EXECUTION_MODE = String(process.env.EXECUTION_MODE || 'paper').toLowerCase();
 const PAIRS   = [...new Set(env.PAIRS.split(',').map(s => s.trim().toUpperCase()).filter(Boolean))];
 if (!PAIRS.length) { console.error('❌ Liste de paires vide'); process.exit(1); }
 
@@ -69,12 +71,9 @@ function resolveBindHost(){
 }
 
 /* ── utilitaires ─────────────────────── */
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const r2    = v => Math.round(v * 100) / 100;
-const pick  = arr => arr[Math.floor(Math.random() * arr.length)];
-function rPrice(p){ p = Number(p); return isFinite(p) ? Number(Number(p).toFixed(p >= 100 ? 3 : p >= 1 ? 4 : p >= 0.1 ? 5 : 6)) : null; }
-
-class ApiError extends Error { constructor(message, status = 400) { super(message); this.status = status; } }
+/* FIX : code mort supprimé (clamp, pick, rPrice, ApiError) — définis mais jamais appelés
+   (vérifié sur tout le projet + tests). */
+const r2 = v => Math.round(v * 100) / 100;
 
 /* Petit client JSON HTTPS (pas de dépendance supplémentaire)
    FIX : statut HTTP vérifié (avant, une erreur 500 avec corps HTML finissait en « Réponse non
@@ -84,7 +83,10 @@ const MAX_JSON_BYTES = 5 * 1024 * 1024;   // garde-fou : 5 Mo max par réponse J
 function getJSON(url, timeoutMs = 8000){
     return new Promise((resolve, reject) => {
         let u; try { u = new URL(url); } catch(e){ return reject(e); }
-        const req = https.request({ hostname: u.hostname, port: 443, path: u.pathname + (u.search || ''), method:'GET',
+        // FIX : respecter le protocole/port de l'URL — avant, tout était forcé en https/443,
+        // donc un EUR_RATE_URL http:// custom échouait silencieusement (retombait sur la source suivante).
+        const isHttp = u.protocol === 'http:';
+        const req = (isHttp ? http : https).request({ hostname: u.hostname, port: u.port || (isHttp ? 80 : 443), path: u.pathname + (u.search || ''), method:'GET',
             headers:{ 'User-Agent':'CryptoMelio/1.0.2', 'Accept':'application/json' } }, res => {
             if (res.statusCode < 200 || res.statusCode >= 300){
                 res.resume();
@@ -104,60 +106,11 @@ function getJSON(url, timeoutMs = 8000){
     });
 }
 
-/* ────────────────────────────────────── */
-/*   Indicateurs techniques (standards)   */
-/*   — calculés sur de VRAIES chandelles  */
-/*   M1 fournies par l'échangeur          */
-/* ────────────────────────────────────── */
-function emaArr(vals, p){ const k = 2/(p+1); let e = null; const out=[]; for (const v of vals){ e = e===null ? v : v*k + e*(1-k); out.push(e); } return out; }
-
-function rsiWilder(closes, p = 14){
-    if (!closes || closes.length < p+1) return null;
-    let ag=0, al=0;
-    for (let i=1;i<=p;i++){ const d=closes[i]-closes[i-1]; if (d>=0) ag+=d; else al-=d; }
-    ag/=p; al/=p;
-    for (let i=p+1;i<closes.length;i++){ const d=closes[i]-closes[i-1]; ag=(ag*(p-1)+Math.max(0,d))/p; al=(al*(p-1)+Math.max(0,-d))/p; }
-    return al===0 ? 100 : +(100 - 100/(1+ag/al)).toFixed(1);
-}
-
-function atrWilder(kl, p = 14){
-    if (!kl || kl.length < p+2) return null;
-    const trs=[];
-    for (let i=1;i<kl.length;i++) trs.push(Math.max(kl[i].high-kl[i].low, Math.abs(kl[i].high-kl[i-1].close), Math.abs(kl[i].low-kl[i-1].close)));
-    if (trs.length < p) return null;
-    let a = trs.slice(0,p).reduce((x,y)=>x+y,0)/p;
-    for (let i=p;i<trs.length;i++) a=(a*(p-1)+trs[i])/p;
-    return Number(a.toFixed(6));
-}
-
-function macdHistogram(closes){
-    if (!closes || closes.length < 45) return null;
-    const e12 = emaArr(closes,12), e26 = emaArr(closes,26);
-    const line = closes.map((_,i)=>e12[i]-e26[i]);
-    const sig  = emaArr(line,9);
-    return Number((line[line.length-1] - sig[sig.length-1]).toFixed(6));
-}
-
-function adxWilder(kl, p = 14){
-    const n = kl ? kl.length : 0; if (n < 2*p+2) return null;
-    let trS=0, pdmS=0, ndmS=0; const dxs=[];
-    for (let i=1;i<n;i++){
-        const h=kl[i].high, l=kl[i].low, hp=kl[i-1].high, lp=kl[i-1].low, pc=kl[i-1].close;
-        const tr  = Math.max(h-l, Math.abs(h-pc), Math.abs(l-pc));
-        const up  = h-hp, dn = lp-l;
-        const pdm = (up>dn && up>0) ? up : 0;
-        const ndm = (dn>up && dn>0) ? dn : 0;
-        if (i<=p){ trS+=tr; pdmS+=pdm; ndmS+=ndm; }
-        else    { trS=trS-trS/p+tr; pdmS=pdmS-pdmS/p+pdm; ndmS=ndmS-ndmS/p+ndm; }
-        if (i>=p){ const diP=100*(pdmS/(trS||1e-9)), diN=100*(ndmS/(trS||1e-9)); dxs.push(100*Math.abs(diP-diN)/((diP+diN)||1e-9)); }
-    }
-    if (dxs.length < p) return null;
-    let a = dxs.slice(0,p).reduce((x,y)=>x+y,0)/p;
-    for (let i=p;i<dxs.length;i++) a=(a*(p-1)+dxs[i])/p;
-    return +Math.min(100, Math.max(0, a)).toFixed(1);
-}
-
-function fmtUsd(n){ const v = Number(n) || 0; return (v >= 0 ? '' : '-') + Math.abs(v).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+/* FIX : code mort supprimé — MarketData.indicators() (calcul RSI/ADX/MACD/ATR avec cache this.ind)
+   et les fonctions d'indicateurs qui l'alimentent (emaArr, rsiWilder, atrWilder, macdHistogram,
+   adxWilder) n'étaient appelées par AUCUN code (serveur, bots, front, tests) : les bots calculent
+   leurs indicateurs via indicatorEngine.js sur LEUR timeframe. fmtUsd (jamais appelé) supprimé aussi.
+   L'affichage passe par /api/state + le formatage côté front. */
 
 /* ────────────────────────────────────── */
 /*   2. Marchés RÉELS — service Kraken     */
@@ -180,7 +133,6 @@ class MarketData {
         for (const s of this.syms)
             this.pairs.set(s, { symbol:s, last:null, prev:null, open24h:null, high24h:null, low24h:null, change24h:0, quoteVolume:0, ready:false });
         this.klines = new Map();   // sym → [{time,open,high,low,close}] (M1 réelles)
-        this.ind    = new Map();   // cache indicateurs (recalcul à chaque nouvelle bougie)
         this.restBase = null;      // base REST fonctionnelle
         this.connected = false;    // état du WebSocket marchés
         this.onLog  = null;
@@ -191,15 +143,6 @@ class MarketData {
     log(level, message){ if (this.onLog) this.onLog({ t: Date.now(), level, message }); }
     getKlines(sym){ return (this.klines.get(String(sym).toUpperCase()) || []).slice(-KLINE_BUFFER); }
     countReady(){ let n=0; for (const p of this.pairs.values()) if (p.ready) n++; return n; }
-
-    indicators(sym){
-        const a = this.klines.get(sym); if (!a || a.length < 45) return null;
-        const key = a[a.length-1].time + ':' + a[a.length-1].close;
-        const hit = this.ind.get(sym); if (hit && hit.key === key) return hit.v;
-        const closes = a.map(k => k.close);
-        const v = { rsi: rsiWilder(closes,14), adx: adxWilder(a,14), macdHist: macdHistogram(closes), atr: atrWilder(a,14) };
-        this.ind.set(sym, { key, v }); return v;
-    }
 
     _setKlines(sym, rows){
         if (!Array.isArray(rows)) return;
@@ -467,8 +410,36 @@ const requireAdmin = (req, res, next) => {
 };
 
 const server = http.createServer(app);
-const io     = new Server(server, { cors: { origin: process.env.ALLOWED_ORIGINS || `http://localhost:${PORT}` } });
-io.on('connection', s => console.log(`   + ws · ${s.id.slice(0, 8)}`));
+
+/* FIX : ALLOWED_ORIGINS est une liste CSV (ex. http://localhost:5173,http://localhost:3000).
+   Avant, la chaîne entière était passée comme origine unique → aucune origine multiple ne
+   correspondait en comparaison exacte → CORS Socket.IO cassé dès qu'il y avait 2 origines. */
+const ALLOWED_ORIGINS = String(process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+if (!ALLOWED_ORIGINS.length) ALLOWED_ORIGINS.push(`http://localhost:${PORT}`);
+const io = new Server(server, { cors: { origin: ALLOWED_ORIGINS } });
+
+/* SÉCURITÉ : les diffusions (state/log/kline) sont ouvertes à tout client connecté. Le modèle
+   de sécurité existant exige ADMIN_API_KEY quand le serveur est exposé hors machine locale ;
+   on l'étend aux connexions Socket.IO NON LOCALES : la clé doit accompagner le handshake
+   (auth.apiKey ou en-tête x-api-key, comparaison en temps constant). Les clients locaux
+   (dashboard sur la machine) sont exemptés — comportement inchangé en développement. */
+function isLocalAddress(addr){
+    const a = String(addr || '').replace(/^::ffff:/, '').toLowerCase();
+    return a === '127.0.0.1' || a === '::1' || a === 'localhost';
+}
+io.on('connection', s => {
+    if (ADMIN_KEY && !isLocalAddress(s.handshake.address)) {
+        const key  = String((s.handshake.auth && s.handshake.auth.apiKey) || s.handshake.headers['x-api-key'] || '');
+        const a = Buffer.from(key, 'utf8');
+        const b = Buffer.from(ADMIN_KEY, 'utf8');
+        if (!(a.length === b.length && crypto.timingSafeEqual(a, b))) {
+            console.log(`   ! ws refusé (clé admin invalide) · ${s.handshake.address}`);
+            s.disconnect(true);
+            return;
+        }
+    }
+    console.log(`   + ws · ${s.id.slice(0, 8)}`);
+});
 
 /* ────────────────────────────────────── */
 /*        6. Engine + marchés réels       */
@@ -659,9 +630,13 @@ for (const [route, file] of Object.entries(VENDOR_FILES)){
     });
 }
 
-const CANDIDATES = [path.join(__dirname, 'public', 'index.html'), path.join(__dirname, 'index.html')];
-const INDEX      = CANDIDATES.find(p => fs.existsSync(p)) || path.join(__dirname, 'index.html');
-app.use(express.static(path.dirname(INDEX), { index: false, extensions: ['html'] }));
+/* FIX : le statique pointe TOUJOURS vers public/ — l'ancien repli sur index.html à la racine
+   faisait servir express.static(__dirname) quand public/index.html manquait, exposant .env,
+   data/*.json et tout le code source. public/ manquant → erreur explicite au démarrage
+   (startServer) au lieu d'une fuite silencieuse. */
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const INDEX      = path.join(PUBLIC_DIR, 'index.html');
+app.use(express.static(PUBLIC_DIR, { index: false, extensions: ['html'] }));
 
 function serveIndex(req, res) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).end();
@@ -679,6 +654,10 @@ app.use((req, res, next) => {                       // fallback SPA pour tout GE
 const timers = [];
 
 function startServer() {
+    if (!fs.existsSync(INDEX)) {
+        console.error(`\n❌ Interface introuvable : ${INDEX}\n   Le dossier public/ est requis au même niveau que server.js.\n`);
+        process.exit(1);
+    }
     let host;
     try { host = resolveBindHost(); }
     catch (e) { console.error(`\n❌ ${e.message}\n`); process.exit(1); }
@@ -701,7 +680,9 @@ function startServer() {
         const url = host === '::1' ? `http://[::1]:${PORT}` : `http://${host === 'localhost' ? 'localhost' : host}:${PORT}`;
         console.log(`🚀 Dashboard : ${url} (écoute sur ${host})`);
         console.log(`   Marchés   : temps réel — Kraken public · ${PAIRS.join(', ')}`);
-        console.log(`   Mode      : ${TESTNET ? 'testnet' : 'mainnet'} · Admin : ${ADMIN_KEY ? 'activé' : 'mode dev (sans clé, local uniquement)'}`);
+        /* FIX : affichage basé sur EXECUTION_MODE (la variable qui pilote réellement l'exécuteur) —
+           avant, TESTNET affichait « testnet/mainnet » sans aucun lien avec le mode d'exécution. */
+        console.log(`   Mode      : exécution ${EXECUTION_MODE}${EXECUTION_MODE === 'paper' ? ' (simulation)' : ' (ORDRES RÉELS Kraken)'} · Admin : ${ADMIN_KEY ? 'activé' : 'mode dev (sans clé, local uniquement)'}`);
 
         marketData.start();                             // historique M1 + WS cours réels
 
